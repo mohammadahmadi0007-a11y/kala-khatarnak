@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>حمل و نقل کالای خطرناک (RID)</title>
+  <title>حمل و نقل کالای خطرناک - ویژه مامورین سرمانورچی</title>
   <script src="https://tapi.bale.ai/miniapp.js"></script>
   <style>
     :root {
@@ -49,7 +49,7 @@
       margin-bottom: 8px;
     }
     .header h1 {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #fff;
       font-weight: bold;
     }
@@ -337,20 +337,21 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-align: center;
     }
     th {
       background: #281b4d;
       color: var(--gold);
-      padding: 7px 6px;
+      padding: 7px 5px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     td {
-      padding: 6px;
+      padding: 6px 5px;
       border-bottom: 1px solid rgba(139, 92, 246, 0.16);
       color: #f3f4f6;
+      white-space: nowrap;
     }
     tr:hover td {
       background: rgba(124, 58, 237, 0.14);
@@ -364,7 +365,7 @@
   <div class="header">
     <div class="header-top">
       <div>
-        <h1>حمل و نقل کالای خطرناک (RID)</h1>
+        <h1>حمل و نقل کالای خطرناک - ویژه مامورین سرمانورچی</h1>
         <div class="header-sub">
           تخصصی از کانال <span class="ch-link" onclick="goChannel()">@seir_harekat</span>
         </div>
@@ -373,25 +374,26 @@
     </div>
 
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="جستجو در مقررات کالای خطرناک..." onkeyup="searchText()" />
+      <input type="text" id="searchInput" placeholder="جستجو در تمام متن جزوه، اعداد، کد UN، جدول‌ها و مقررات..." onkeyup="searchText()" />
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('all', this)">همه بخش‌ها</button>
-      <button class="tab-btn" onclick="openTab('sim', this)">⚠️ شبیه‌ساز پلاک و لوزی</button>
-      <button class="tab-btn" onclick="openTab('sublabels', this)">شکل برچسب‌های ۹ گانه</button>
-      <button class="tab-btn" onclick="openTab('classes', this)">طبقه‌بندی و تعاریف</button>
-      <button class="tab-btn" onclick="openTab('table13', this)">جدول شناسایی و آرایش</button>
-      <button class="tab-btn" onclick="openTab('safety', this)">بایدها و نبایدها</button>
-      <button class="tab-btn" onclick="openTab('nfpa', this)">لوزی خطر (F/H/RA/W)</button>
+      <button class="tab-btn" onclick="openTab('sim', this)">⚠️ شبیه‌ساز واگن</button>
+      <button class="tab-btn" onclick="openTab('sublabels', this)">شکل برچسب‌ها</button>
+      <button class="tab-btn" onclick="openTab('classes', this)">۱ و ۲. مفاهیم و کلاس‌ها</button>
+      <button class="tab-btn" onclick="openTab('waybill', this)">۳. نصب و بارنامه</button>
+      <button class="tab-btn" onclick="openTab('table13', this)">۴. جدول آرایش و شناسایی</button>
+      <button class="tab-btn" onclick="openTab('safety', this)">۵. بایدها و نبایدها</button>
+      <button class="tab-btn" onclick="openTab('nfpa', this)">۶ و ۷. لوزی خطر</button>
     </div>
   </div>
 
   <div class="container">
 
-    <!-- بخش ۱: شبیه‌ساز زنده پلاک نارنجی و لوزی خطر روی واگن -->
+    <!-- بخش شبیه‌ساز زنده واگن -->
     <div class="card doc-block" data-sec="sim" id="simCard">
-      <div class="sec-title">⚠️ شبیه‌ساز زنده پلاک نارنجی و لوزی خطر روی واگن</div>
+      <div class="sec-title">⚠️ شبیه‌ساز زنده شناسه عددی (40cm × 30cm) و لوزی خطر روی واگن</div>
 
       <div class="svg-wrap">
         <svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
@@ -460,12 +462,14 @@
             <rect id="boxStripe" x="48" y="80" width="304" height="12" fill="#f97316" opacity="0.85"/>
           </g>
 
-          <!-- پلاک نارنجی شناسایی RID روی بدنه واگن -->
+          <!-- پلاک نارنجی شناسایی 40cm x 30cm -->
           <g transform="translate(86, 54)">
-            <rect x="0" y="0" width="92" height="66" rx="5" fill="#f97316" stroke="#111827" stroke-width="3" class="pulse-box"/>
+            <text x="46" y="-4" fill="#fbbf24" font-size="8.5" font-weight="bold" text-anchor="middle">40 cm</text>
+            <text x="-7" y="34" fill="#fbbf24" font-size="8.5" font-weight="bold" text-anchor="middle" transform="rotate(-90, -7, 34)">30 cm</text>
+            <rect x="0" y="0" width="92" height="66" rx="4" fill="#f97316" stroke="#111827" stroke-width="3" class="pulse-box"/>
             <line x1="0" y1="33" x2="92" y2="33" stroke="#111827" stroke-width="3"/>
-            <text id="svgKemler" x="46" y="24" fill="#111827" font-size="19" font-weight="bold" text-anchor="middle" font-family="monospace">33</text>
-            <text id="svgUn" x="46" y="57" fill="#111827" font-size="19" font-weight="bold" text-anchor="middle" font-family="monospace">1203</text>
+            <text id="svgKemler" x="46" y="24" fill="#111827" font-size="18.5" font-weight="bold" text-anchor="middle" font-family="monospace">33</text>
+            <text id="svgUn" x="46" y="57" fill="#111827" font-size="18.5" font-weight="bold" text-anchor="middle" font-family="monospace">1203</text>
           </g>
 
           <!-- لوزی برچسب خطر پرجزئیات روی بدنه واگن -->
@@ -478,57 +482,38 @@
               <polygon points="0,-45 45,0 0,45 -45,0" fill="none" stroke="#ffffff" stroke-width="2.2"/>
               <polygon points="0,-40 40,0 0,40 -40,0" fill="none" stroke="#111827" stroke-width="1.3"/>
 
-              <!-- 1. انفجار پرجزئیات (کلاس 1) -->
               <g id="sym1" style="display:none;">
                 <circle cx="0" cy="-19" r="3.8" fill="#111827"/>
                 <path d="M0 -19 L-12 -29 M0 -19 L12 -29 M0 -19 L-15 -18 M0 -19 L15 -18 M0 -19 L-6 -33 M0 -19 L6 -33 M-4 -25 L-9 -31 M4 -25 L9 -31" stroke="#111827" stroke-width="1.6"/>
-                <polygon points="-13,-24 -10,-26 -11,-22" fill="#111827"/>
-                <polygon points="13,-24 10,-26 11,-22" fill="#111827"/>
-                <polygon points="0,-35 -2,-31 2,-31" fill="#111827"/>
               </g>
-
-              <!-- 2. شعله چندشاخه استاندارد (کلاس 2، 3، 4) -->
               <g id="symFlame">
                 <path d="M0 -34 C-3 -27 -8 -23 -7 -16 C-6 -12 -3 -10 0 -10 C3 -10 6 -12 7 -16 C8 -23 3 -27 0 -34 Z" fill="#111827"/>
                 <path d="M-6 -26 C-11 -21 -11 -14 -4 -10 C-7 -15 -6 -20 -6 -26 Z" fill="#111827"/>
                 <path d="M6 -26 C11 -21 11 -14 4 -10 C7 -15 6 -20 6 -26 Z" fill="#111827"/>
                 <line x1="-9" y1="-9.5" x2="9" y2="-9.5" stroke="#111827" stroke-width="1.5"/>
               </g>
-
-              <!-- 3. حلقه شعله‌ور اکسیدکننده (کلاس 5) -->
               <g id="symOxy" style="display:none;">
                 <circle cx="0" cy="-16" r="5.8" fill="none" stroke="#111827" stroke-width="2"/>
                 <path d="M0 -33 C-3 -27 -6 -24 -4 -21 C-2 -20 2 -20 4 -21 C6 -24 3 -27 0 -33 Z" fill="#111827"/>
                 <path d="M-5 -28 C-9 -24 -8 -20 -4 -19 M5 -28 C9 -24 8 -20 4 -19" stroke="#111827" stroke-width="1.5" fill="none"/>
-                <line x1="-8" y1="-9.5" x2="8" y2="-9.5" stroke="#111827" stroke-width="1.4"/>
               </g>
-
-              <!-- 4. جمجمه و استخوان‌های متقاطع پرجزئیات (کلاس 6) -->
               <g id="symToxic" style="display:none;">
                 <path d="M-4.5 -24 C-4.5 -28 4.5 -28 4.5 -24 C4.5 -21.5 3.2 -20 2.5 -19 L2.5 -17.5 L-2.5 -17.5 L-2.5 -19 C-3.2 -20 -4.5 -21.5 -4.5 -24 Z" fill="#ffffff" stroke="#111827" stroke-width="1.3"/>
                 <circle cx="-1.8" cy="-24" r="1.1" fill="#111827"/>
                 <circle cx="1.8" cy="-24" r="1.1" fill="#111827"/>
-                <line x1="-1" y1="-19" x2="-1" y2="-17.5" stroke="#111827" stroke-width="0.9"/>
-                <line x1="1" y1="-19" x2="1" y2="-17.5" stroke="#111827" stroke-width="0.9"/>
                 <line x1="-10" y1="-11" x2="10" y2="-16" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>
                 <line x1="-10" y1="-16" x2="10" y2="-11" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>
               </g>
-
-              <!-- 5. سه‌پر پرتوزایی (کلاس 7) -->
               <g id="symRad" style="display:none;">
                 <circle cx="0" cy="-21" r="2.6" fill="#111827"/>
                 <path d="M0 -21 L-7 -30 A10 10 0 0 1 7 -30 Z" fill="#111827"/>
                 <path d="M0 -21 L-10 -16 A10 10 0 0 0 -4 -10 Z" fill="#111827"/>
                 <path d="M0 -21 L10 -16 A10 10 0 0 1 4 -10 Z" fill="#111827"/>
               </g>
-
-              <!-- 6. دو لوله آزمایش، پاشش قطرات، فلز و دست با انگشتان مجزا (کلاس 8) -->
               <g id="symCorr" style="display:none;">
                 <rect x="-15" y="-26" width="11" height="3.8" rx="1.8" transform="rotate(-28 -9 -24)" fill="none" stroke="#111827" stroke-width="1.2"/>
                 <path d="M-15 -19 L-16 -16 L-14 -16 Z" fill="#111827"/>
-                <path d="M-19 -13 L-17 -16 M-11 -13 L-13 -16" stroke="#111827" stroke-width="1"/>
                 <rect x="-21" y="-11" width="13" height="3.2" fill="#111827"/>
-
                 <rect x="4" y="-26" width="11" height="3.8" rx="1.8" transform="rotate(28 9 -24)" fill="none" stroke="#111827" stroke-width="1.2"/>
                 <path d="M15 -19 L14 -16 L16 -16 Z" fill="#111827"/>
                 <path d="M4 -11 L15 -11 C17 -11 18 -10 18 -9.5 L12 -9.5 L18 -9.5 C19 -9.5 19 -8.3 18 -8.3 L12 -8.3 L17 -8.3 C18 -8.3 18 -7.1 17 -7.1 L6 -7.1 C4 -7.1 3 -8.5 4 -11 Z" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -560,29 +545,30 @@
         </div>
       </div>
 
+      <!-- مفسر کد خطر مطابق صفحه 4 PDF -->
       <div class="ctrl-group" style="margin-top: 10px;">
-        <label>رمزگشایی سریع عدد بالای پلاک نارنجی (کد خطر RID):</label>
+        <label>رمزگشایی سریع عدد بالای پلاک نارنجی (کد خطر مطابق صفحه ۴ جزوه):</label>
         <select id="kemlerSelect" onchange="decodeKemler()">
-          <option value="33">۳۳ — مایع به شدت قابل اشتعال (بنزین UN 1203 / الکل UN 1170 / نفتا UN 1993)</option>
-          <option value="30">۳۰ — مایع قابل اشتعال (گازوئیل UN 1202 / نفت خام UN 1267 / قیر UN 1999)</option>
-          <option value="23">۲۳ — گاز قابل اشتعال (بوتان گاز UN 1011 / گاز طبیعی و متان UN 1971)</option>
-          <option value="40">۴۰ — جامد قابل اشتعال (گوگرد UN 1350 / پنبه UN 1325 / نفتالین UN 1334)</option>
-          <option value="50">۵۰ — ماده اکسیدکننده (نیترات آمونیوم UN 1942)</option>
-          <option value="60">۶۰ — ماده سمی (مواد سمی کلاس ۶-۱)</option>
-          <option value="70">۷۰ — ماده رادیواکتیو (کلاس ۷ — کالای خطرناک ویژه)</option>
-          <option value="80">۸۰ — ماده سوزآور و خورنده (اسید سولفوریک UN 1830)</option>
+          <option value="33">۳۳ — مایعات سریع‌الاشتعال با شدت خطر بالا (بنزین 1203 / الکل اتیلیک 1170 / نفتا 1993)</option>
+          <option value="30">۳۰ — مایعات قابل اشتعال بدون خطر فرعی (گازوئیل 1202 / نفت خام 1267 / قیر 1999)</option>
+          <option value="23">۲۳ — گازهای قابل اشتعال (بوتان گاز 1011 / گاز طبیعی متراکم و متان 1971)</option>
+          <option value="40">۴۰ — جامدات قابل اشتعال بدون خطر فرعی (گوگرد 1350 / پنبه 1325 / نفتالین 1334 / کنجاله 2217)</option>
+          <option value="50">۵۰ — مواد اکسیدکننده بدون خطر فرعی (کلاس ۵)</option>
+          <option value="60">۶۰ — مواد سمی بدون خطر فرعی (کلاس ۶)</option>
+          <option value="70">۷۰ — مواد رادیواکتیو (کلاس ۷ — کالای خطرناک ویژه)</option>
+          <option value="80">۸۰ — مواد سوزآور و خورنده بدون خطر فرعی (کلاس ۸)</option>
           <option value="90">۹۰ — سایر مواد و محصولات خطرناک (کلاس ۹)</option>
-          <option value="X">حرف X در کنار عدد — واکنش خطرناک ماده با آب (ممنوعیت تماس با آب)</option>
+          <option value="X">حرف X در کنار عدد — واکنش خطرناک ماده با آب</option>
         </select>
       </div>
       <div class="info-box" id="kemlerResult">
-        <b>تفسیر کد خطر طبق صفحه ۴ جزوه:</b> اولین رقم نشان‌دهنده کلاس اصلی ماده و دومین و سومین رقم بیانگر خطر بعدی است. چنانچه رقم دوم <b>صفر</b> باشد یعنی ماده فقط خطرات همان کلاس را دارد؛ تکرار رقم اول نشانه <b>شدت خطر</b> در کلاس خود است و حرف <b>X</b> در کنار عدد به معنی <b>واکنش خطرناک با آب</b> می‌باشد.
+        <b>قواعد کد خطر (صفحه ۴ جزوه):</b> کد خطر می‌تواند یک، دو یا سه رقمی باشد. اولین رقم نشان‌دهنده کلاس اصلی ماده و دومین و سومین رقم بیانگر خطر بعدی ماده است. چنانچه رقم دوم <b>صفر</b> باشد یعنی ماده فقط خطرات همان کلاس را دارد؛ تکرار رقم اول نشانه <b>شدت خطر</b> در کلاس خود است؛ وجود رقم سوم به منزله خطر سوم کالا می‌باشد و حرف <b>X</b> در کنار عدد بیانگر واکنش خطرناک با آب است.
       </div>
     </div>
 
-    <!-- بخش ۲: رسم برداری پرجزئیات تمام برچسب‌های صفحات ۶ و ۷ PDF -->
+    <!-- بخش گالری برچسب‌های صفحات 6 و 7 PDF -->
     <div class="card doc-block" data-sec="sublabels">
-      <div class="sec-title">۳-۱-۱ شکل برچسب‌های خطر بر اساس کلاس‌های خطر (بازطراحی پرجزئیات مطابق صفحات ۶ و ۷ جزوه)</div>
+      <div class="sec-title">۳-۱-۱ شکل برچسب‌های خطر بر اساس کلاس‌های خطر (دقیقاً مطابق صفحات ۶ و ۷ جزوه)</div>
 
       <div class="pdf-rows-box">
         <svg width="0" height="0" style="position:absolute;">
@@ -598,14 +584,12 @@
               <rect x="0" y="0" width="5.5" height="50" fill="#ffffff"/>
               <rect x="5.5" y="0" width="5.5" height="50" fill="#111827"/>
             </pattern>
-            <!-- نماد شعله استاندارد مشترک -->
             <g id="defFlame">
               <path d="M50 13 C46 21 41 25 42 32 C43 36 46 38 50 38 C54 38 57 36 58 32 C59 25 54 21 50 13 Z" fill="#111827"/>
               <path d="M43 22 C38 27 38 34 45 38 C42 33 43 28 43 22 Z" fill="#111827"/>
               <path d="M57 22 C62 27 62 34 55 38 C58 33 57 28 57 22 Z" fill="#111827"/>
               <line x1="40" y1="39" x2="60" y2="39" stroke="#111827" stroke-width="1.5"/>
             </g>
-            <!-- نماد پرتوزایی استاندارد مشترک -->
             <g id="defRad">
               <circle cx="50" cy="27" r="2.7" fill="#111827"/>
               <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
@@ -615,28 +599,22 @@
           </defs>
         </svg>
 
-        <!-- ردیف ۱: کلاس 1 (4 برچسب نارنجی در یک خط) -->
+        <!-- ردیف ۱: کلاس 1 -->
         <div class="pdf-row">
           <div class="pdf-diamonds four-up">
-            <!-- EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <!-- انفجار شعاعی پرجزئیات -->
               <circle cx="50" cy="30" r="4" fill="#111827"/>
               <path d="M50 30 L35 20 M50 30 L65 20 M50 30 L31 32 M50 30 L69 32 M50 30 L42 15 M50 30 L58 15 M45 24 L39 18 M55 24 L61 18" stroke="#111827" stroke-width="1.6"/>
               <polygon points="34,25 38,23 37,27" fill="#111827"/>
               <polygon points="66,25 62,23 63,27" fill="#111827"/>
               <polygon points="50,13 48,17 52,17" fill="#111827"/>
-              <circle cx="40" cy="35" r="1.2" fill="#111827"/>
-              <circle cx="60" cy="35" r="1.2" fill="#111827"/>
               <text x="50" y="54" font-size="8.2" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
               <text x="44" y="66" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="56" y="66" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
-
-            <!-- 1.4 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -645,8 +623,6 @@
               <text x="50" y="67" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
-
-            <!-- 1.5 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -655,8 +631,6 @@
               <text x="50" y="67" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
-
-            <!-- 1.6 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -672,7 +646,6 @@
         <!-- ردیف ۲: کلاس 2 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- FLAMMABLE GAS 2 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -681,8 +654,6 @@
               <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
             </svg>
-
-            <!-- NON-FLAMMABLE NON-TOXIC GAS 2 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#16a34a" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -696,19 +667,12 @@
               <text x="50" y="64" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
             </svg>
-
-            <!-- TOXIC GAS 2 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <!-- جمجمه و استخوان‌های متقاطع -->
               <path d="M44.5 23 C44.5 18.5 55.5 18.5 55.5 23 C55.5 26 54 27.5 53 28.5 L53 30.5 L47 30.5 L47 28.5 C46 27.5 44.5 26 44.5 23 Z" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
               <circle cx="48" cy="23.5" r="1.2" fill="#111827"/>
               <circle cx="52" cy="23.5" r="1.2" fill="#111827"/>
-              <path d="M50 25.5 L49 27 L51 27 Z" fill="#111827"/>
-              <line x1="48.5" y1="28.5" x2="48.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
-              <line x1="50" y1="28.5" x2="50" y2="30.5" stroke="#111827" stroke-width="0.9"/>
-              <line x1="51.5" y1="28.5" x2="51.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
               <line x1="39" y1="37" x2="61" y2="32" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
               <line x1="39" y1="32" x2="61" y2="37" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
               <text x="50" y="51" font-size="8" font-weight="bold" fill="#111827" text-anchor="middle">TOXIC</text>
@@ -737,7 +701,6 @@
         <!-- ردیف ۴: کلاس 4 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- 4.1 FLAMMABLE SOLID -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="url(#patVert41)" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -746,8 +709,6 @@
               <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">SOLID</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
             </svg>
-
-            <!-- 4.2 SPONTANEOUSLY COMBUSTIBLE -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="#ffffff"/>
@@ -760,8 +721,6 @@
               <text x="50" y="65" font-size="5.8" font-weight="bold" fill="#111827" text-anchor="middle">COMBUSTIBLE</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
             </svg>
-
-            <!-- 4.3 DANGEROUS WHEN WET -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#2563eb" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -777,7 +736,6 @@
         <!-- ردیف ۵: کلاس 5 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- 5.1 OXIDIZING AGENT -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#facc15" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -789,8 +747,6 @@
               <text x="50" y="59" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">AGENT</text>
               <text x="50" y="82" font-size="11.5" font-weight="bold" fill="#111827" text-anchor="middle">5.1</text>
             </svg>
-
-            <!-- 5.2 ORGANIC PEROXIDE -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="#dc2626"/>
@@ -810,24 +766,17 @@
         <!-- ردیف ۶: کلاس 6 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- 6.1 TOXIC -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
               <path d="M44.5 23 C44.5 18.5 55.5 18.5 55.5 23 C55.5 26 54 27.5 53 28.5 L53 30.5 L47 30.5 L47 28.5 C46 27.5 44.5 26 44.5 23 Z" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
               <circle cx="48" cy="23.5" r="1.2" fill="#111827"/>
               <circle cx="52" cy="23.5" r="1.2" fill="#111827"/>
-              <path d="M50 25.5 L49 27 L51 27 Z" fill="#111827"/>
-              <line x1="48.5" y1="28.5" x2="48.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
-              <line x1="50" y1="28.5" x2="50" y2="30.5" stroke="#111827" stroke-width="0.9"/>
-              <line x1="51.5" y1="28.5" x2="51.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
               <line x1="39" y1="37" x2="61" y2="32" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
               <line x1="39" y1="32" x2="61" y2="37" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
               <text x="50" y="55" font-size="8.5" font-weight="bold" fill="#111827" text-anchor="middle">TOXIC</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">6</text>
             </svg>
-
-            <!-- 6.2 INFECTIOUS SUBSTANCE (نماد دقیق زیست‌خطر Biohazard) -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -844,10 +793,9 @@
           <div class="pdf-row-label">کلاس ۶</div>
         </div>
 
-        <!-- ردیف ۷: کلاس 7 (هر ۴ برچسب در یک خط افقی) -->
+        <!-- ردیف ۷: کلاس 7 -->
         <div class="pdf-row">
           <div class="pdf-diamonds four-up">
-            <!-- RADIOACTIVE I -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
@@ -861,8 +809,6 @@
               <line x1="34" y1="66" x2="66" y2="66" stroke="#111827" stroke-width="0.7"/>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
-
-            <!-- RADIOACTIVE II -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="44" fill="#facc15"/>
@@ -880,8 +826,6 @@
               <rect x="37" y="65" width="26" height="6" fill="none" stroke="#111827" stroke-width="0.7"/>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
-
-            <!-- RADIOACTIVE III -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="44" fill="#facc15"/>
@@ -900,8 +844,6 @@
               <rect x="37" y="65" width="26" height="6" fill="none" stroke="#111827" stroke-width="0.7"/>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
-
-            <!-- RADIOACTIVE 7 -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="48" fill="#facc15"/>
@@ -917,10 +859,9 @@
           <div class="pdf-row-label">کلاس ۷</div>
         </div>
 
-        <!-- ردیف ۸: کلاس 8 در چپ و کلاس 9 در راست -->
+        <!-- ردیف ۸: کلاس 8 و 9 -->
         <div class="pdf-row">
           <div class="pdf-diamonds" style="gap: 18px;">
-            <!-- کلاس 8 (چپ) با دو لوله آزمایش، پاشش قطرات اسید، قطعه فلز و دست با انگشتان مجزا -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="#ffffff"/>
@@ -928,12 +869,10 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <!-- لوله آزمایش چپ + پاشش قطرات + قطعه فلز -->
               <rect x="33" y="21" width="14" height="4.5" rx="2.2" transform="rotate(-28 40 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
               <path d="M32 29 L31 32 L33 32 Z" fill="#111827"/>
               <path d="M27 35 L30 32 M37 35 L34 32 M32 35 L32 33" stroke="#111827" stroke-width="1"/>
               <rect x="23" y="38" width="18" height="4.2" fill="#111827"/>
-              <!-- لوله آزمایش راست + پاشش قطرات + دست کامل -->
               <rect x="53" y="21" width="14" height="4.5" rx="2.2" transform="rotate(28 60 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
               <path d="M68 29 L67 32 L69 32 Z" fill="#111827"/>
               <path d="M64 34 L66 32 M72 34 L70 32" stroke="#111827" stroke-width="1"/>
@@ -942,7 +881,6 @@
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
             </svg>
 
-            <!-- کلاس 9 (راست) -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="url(#patVert9)"/>
@@ -963,38 +901,91 @@
             <span>کلاس ۹</span>
           </div>
         </div>
-
       </div>
     </div>
 
-    <!-- بخش ۳: طبقه‌بندی ۹ گانه و تعاریف -->
+    <!-- بخش ۱ و ۲ جزوه: مقدمه، سازمان‌ها، مفاهیم و کلاس‌ها (صفحات ۲ تا ۵ PDF) -->
     <div class="card doc-block" data-sec="classes">
-      <div class="sec-title">طبقه‌بندی ۹ گانه کالای خطرناک و سازمان‌های بین‌المللی</div>
-      <p>راه‌آهن ج.ا.ا به طور همزمان در دو سازمان بین‌المللی عضویت دارد: <b>۱- سازمان همکاری راه‌آهن‌های OSJD</b> (کشورهای CIS، آسیای میانه، روسیه، چین، کره، ویتنام و اروپای شرقی — مقررات <b>ضمیمه ۲ SMGS</b>) و <b>۲- سازمان UIC</b> (اتحادیه بین‌المللی راه‌آهن‌ها، همسایگان غربی و کشورهای اروپایی — مقررات <b>RID</b>)[span_9](start_span)[span_9](end_span).</p>
+      <div class="sec-title">۱ و ۲- مقدمه، سازمان‌های بین‌المللی و مفاهیم (صفحات ۲ تا ۵ جزوه)</div>
+      <p><b>عضویت همزمان راه‌آهن ج.ا.ا در دو سازمان بین‌المللی (صفحه ۲ جزوه):</b><br>
+      ۱- <b>سازمان همکاری راه‌آهن‌های OSJD:</b> در ارتباط با کشورهای CIS، کشورهای اروپای شرقی، چین، ویتنام و کره تحت مقررات <b>ضمیمه ۲ SMGS</b>.<br>
+      ۲- <b>سازمان UIC:</b> در ارتباط با همسایگان غربی و کشورهای اروپایی تحت مقررات حمل‌ونقل کالا COTIF و مقررات کالای خطرناک <b>RID</b>.</p>
+      <p><b>حادثه مرجع:</b> عدم توجه مامورین به مقررات حمل و نقل کالای خطرناک می‌تواند موجب سوانح جبران‌ناپذیر گردد؛ از جمله <b>حادثه خیام در سال ۱۳۸۲</b>.</p>
+
       <ul>
-        <li><b>کلاس ۱ (مواد منفجره):</b> ۱-۱ انفجار توده‌ای | ۱-۲ انفجار پرتابی | ۱-۳ آتش‌زا با انفجار و پرتاب کم | ۱-۴ آثار انفجاری کم | ۱-۵ آثار انفجاری بسیار کم با سروصدای زیاد | ۱-۶ قابلیت انفجاری بی‌نهایت کم با سروصدای کم[span_10](start_span)[span_10](end_span). (کد خطر ترکیبی از زیرکلاس و گروه تطبیقی مثل <code>(1-1)A</code>)[span_11](start_span)[span_11](end_span).</li>
-        <li><b>کلاس ۲ (گازهای تحت فشار):</b> ۲-۱ گازهای قابل اشتعال | ۲-۲ گازهای غیرقابل اشتعال | ۲-۳ گازهای سمی[span_12](start_span)[span_12](end_span).</li>
-        <li><b>کلاس ۳ (مایعات سریع‌الاشتعال):</b> ۳-۱ مایعات سریع‌الاشتعال | ۳-۲ مایعات قابل اشتعال | ۳-۳ مایعات قابل اشتعال با شدت کمتر[span_13](start_span)[span_13](end_span).</li>
-        <li><b>کلاس ۴ (جامدات قابل اشتعال):</b> ۴-۱ جامدات سریع‌الاشتعال | ۴-۲ جامدات خوداشتعال | ۴-۳ جامداتی که در تماس با آب گاز قابل اشتعال تولید می‌کنند[span_14](start_span)[span_14](end_span).</li>
-        <li><b>کلاس ۵ (مواد اکسیدکننده و پراکسیدهای آلی):</b> ۵-۱ مواد اکسیدکننده | ۵-۲ پراکسید آلی[span_15](start_span)[span_15](end_span).</li>
-        <li><b>کلاس ۶ (مواد سمی و عفونی):</b> ۶-۱ مواد سمی | ۶-۲ مواد متعفن که باعث انتشار بیماری‌های عفونی می‌گردد[span_16](start_span)[span_16](end_span).</li>
-        <li><b>کلاس ۷ (مواد رادیواکتیو):</b> همراه با کلاس ۱ جزو <b>کالای خطرناک ویژه</b> و کلاس‌های محدود محسوب می‌شوند[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span).</li>
-        <li><b>کلاس ۸ (مواد سوزآور و خورنده):</b> اسیدها و مواد خورنده فلزات و بافت زنده[span_19](start_span)[span_19](end_span).</li>
-        <li><b>کلاس ۹ (سایر مواد و محصولات خطرناک):</b> سایر مواد و اشیاء خطرناک متفرقه[span_20](start_span)[span_20](end_span).</li>
+        <li><b>کد UN:</b> عدد <b>۴ رقمی</b> اختصاص‌یافته توسط سازمان ملل به عنوان کلید رمز شناسایی هر کالای خطرناک.</li>
+        <li><b>کلاس ۱ (مواد منفجره — ۶ زیرکلاس):</b> ۱-۱ مواد با خطر انفجار توده‌ای | ۱-۲ مواد با خطر انفجار پرتابی | ۱-۳ مواد آتش‌زا با قابلیت انفجار و پرتاب کم | ۱-۴ مواد با آثار انفجاری کم | ۱-۵ مواد با آثار انفجاری بسیار کم همراه با سروصدای زیاد | ۱-۶ مواد با قابلیت انفجاری بی‌نهایت کم همراه با سروصدای کم. (کد خطر ترکیبی از زیرکلاس و گروه تطبیقی مثل <code>(1-1)A</code>).</li>
+        <li><b>کلاس ۲ (گازهای تحت فشار مایع‌نشده متراکم یا محلول — ۳ زیرگروه):</b> ۲-۱ گازهای قابل اشتعال | ۲-۲ گازهای غیرقابل اشتعال | ۲-۳ گازهای سمی.</li>
+        <li><b>کلاس ۳ (مایعات سریع‌الاشتعال — ۳ زیرکلاس):</b> ۳-۱ مایعات سریع‌الاشتعال | ۳-۲ مایعات قابل اشتعال | ۳-۳ مایعات قابل اشتعال با شدت کمتر.</li>
+        <li><b>کلاس ۴ (جامدات قابل اشتعال — ۳ زیرکلاس):</b> ۴-۱ جامدات سریع‌الاشتعال | ۴-۲ جامدات خوداشتعال | ۴-۳ جامداتی که در تماس با آب گازهای قابل اشتعال تولید می‌کنند.</li>
+        <li><b>کلاس ۵ (مواد اکسیدکننده و پراکسیدهای آلی — ۲ زیرکلاس):</b> ۵-۱ مواد اکسیدکننده | ۵-۲ پراکسید آلی.</li>
+        <li><b>کلاس ۶ (مواد سمی و عفونی — ۲ زیرکلاس):</b> ۶-۱ مواد سمی | ۶-۲ مواد متعفن که باعث انتشار بیماری‌های عفونی می‌گردد.</li>
+        <li><b>کلاس ۷:</b> مواد رادیواکتیو.</li>
+        <li><b>کلاس ۸:</b> مواد سوزآور و خورنده.</li>
+        <li><b>کلاس ۹:</b> سایر مواد و محصولات خطرناک.</li>
       </ul>
+
       <div class="info-box">
-        • <b>کلاس‌های محدود:</b> شامل کلاس‌های <b>۱ ، ۲ ، ۶-۲ و ۷</b> بوده و حمل آن‌ها مستلزم دانستن نام دقیق، کد مشخص و کلاس خطر است[span_21](start_span)[span_21](end_span).<br>
-        • <b>کلاس‌های نامحدود:</b> شامل کلاس‌های <b>۳ ، ۴-۱ ، ۴-۲ ، ۴-۳ ، ۵-۱ ، ۵-۲ ، ۶-۱ ، ۸ و ۹</b> می‌باشد[span_22](start_span)[span_22](end_span).<br>
-        • <b>محل نصب برچسب روی واگن:</b> به فاصله <b>یک متر از کلگی به سمت داخل</b> و <b>یک متر از شاسی به سمت بالا</b> در دو طرف واگن[span_23](start_span)[span_23](end_span).<br>
-        • <b>شناسه عددی نارنجی:</b> مستطیل نارنجی مات به ابعاد <b>۴۰ سانتی‌متر طول × ۳۰ سانتی‌متر ارتفاع</b> (قسمت بالا: کد خطر / قسمت پایین: شماره UN)[span_24](start_span)[span_24](end_span).
+        • <b>کالای خطرناک ویژه:</b> محموله‌های متعلق به <b>کلاس خطر ۱ و ۷</b> (جزء کلاس‌های محدود).<br>
+        • <b>کلاس‌های محدود:</b> شامل کلاس‌های <b>۱ ، ۲ ، ۶-۲ و ۷</b>.<br>
+        • <b>کلاس‌های نامحدود:</b> شامل کلاس‌های <b>۳ ، ۴-۱ ، ۴-۲ ، ۴-۳ ، ۵-۱ ، ۵-۲ ، ۶-۱ ، ۸ و ۹</b>.<br>
+        • <b>برگه اطلاعات ایمنی مواد (MSDS — صفحه ۵ جزوه):</b> شامل ۱۲ مورد اطلاعاتی است: ماهیت شیمیایی ماده (جامد، مایع، گاز)، خصوصیات و مشخصات فیزیکی، خطرات بهداشتی ماده، شناسایی راه‌های اصلی ورود ماده به بدن، مقادیر آستانه مجاز، سرطان‌زایی ماده، اقدامات احتیاطی در زمان حمل‌ونقل و انبار کردن، کمک‌های اولیه در زمان بروز سوانح و عفونت‌ها، اقدامات کنترلی (وسایل اطفاء حریق، ماسک، لباس ویژه و ...)، خطرات فیزیکی، اطلاعات مربوط به اصطلاحات در MSDS و اطلاعات مربوط به تولیدکننده.
       </div>
     </div>
 
-    <!-- بخش ۴: جدول شناسایی و عملیات صفحه ۱۳ PDF -->
+    <!-- بخش ۳ جزوه: نصب برچسب، ابعاد، بارنامه و شناسه عددی (صفحات ۶ تا ۱۱ PDF) -->
+    <div class="card doc-block" data-sec="waybill">
+      <div class="sec-title">۳- راه‌های شناسایی واگن‌ها، ابعاد علائم، بارنامه و شناسه عددی (صفحات ۶ تا ۱۱ جزوه)</div>
+      <p><b>۳-۱ محل الصاق برچسب خطر:</b> در طرفین واگن از هر سمت کلگی، به فاصله <b>یک متر از کلگی به سمت داخل</b> و <b>یک متر از شاسی به سمت بالا</b> و در دو طرف واگن نصب می‌گردد.</p>
+      <p><b>۳-۲ ابعاد علائم خطر (صفحه ۹ جزوه):</b><br>
+      • <b>الف - روی بسته‌های بار:</b> مربعی با حداقل طول <b>۱۰۰ میلی‌متر</b> (در صورت نیاز بسته قابل کوچک شدن تا حدی که واضح باشد).<br>
+      • <b>ب - روی واگن‌ها و کانتینرها:</b> مربعی با حداقل طول <b>۱۵۰ میلی‌متر</b>، و برای علامت خطر D و کانتینرهای با حجم بیش از <b>۳ مترمکعب</b> حداقل <b>۲۵۰ میلی‌متر</b>.<br>
+      • <b>ج - ابعاد برچسب‌های مستطیلی:</b> برچسب‌های شماره ۱۰، ۱۱ و ۱۲ دارای ابعاد <b>۲۱۰ × ۱۴۸ میلی‌متر</b> و برچسب‌های شماره ۱۳ و ۱۵ حداقل <b>۱۰۵ × ۷۴ میلی‌متر</b>.</p>
+
+      <div class="info-box">
+        <b>۳-۳ بارنامه حامل کالای خطرناک (صفحه ۱۰ جزوه):</b><br>
+        کلیه واگن‌های حامل کالای خطرناک باید دارای <b>مهر قرمز رنگ</b> نشان‌دهنده کالای خطرناک بوده و در بند شرح بار یا توضیحات بارنامه، علاوه بر اطلاعات عمومی، موارد زیر قید گردد:<br>
+        • کد UN محموله<br>
+        • شماره کلاس و زیرکلاس خطر<br>
+        • شماره کد خطر، علامت خطر و برچسب‌ها<br>
+        • درج شماره کارت احتیاطی<br>
+        • قید شماره قرارداد ویژه حمل کالای خطرناک در صورت موجود بودن<br>
+        • ذکر وزن بار هر محموله به تفکیک در صورت بارگیری مشترک مجاز<br>
+        • درج عبارت ستون ۸ جدول شناسایی و عملیات
+      </div>
+
+      <p style="margin-top:8px;"><b>۳-۴ شناسه عددی (صفحه ۱۱ جزوه):</b> در هر سمت طولی واگن مخزندار یا کانتینر مخزندار با گنجایش بیش از <b>۳ مترمکعب</b>، مستطیلی نارنجی رنگ و مات که نور را منعکس نمی‌کند به طول <b>۴۰ سانتی‌متر</b> و ارتفاع <b>۳۰ سانتی‌متر</b> نصب می‌شود (قسمت بالا: کد خطر / قسمت پایین: شماره UN).</p>
+    </div>
+
+    <!-- بخش ۴ جزوه: جدول آرایش، جدول شناسایی ۱۷ ستونه، کارت احتیاطی، ستون ۱۶ و ۱۷ (صفحات ۱۲ تا ۱۶ PDF) -->
     <div class="card doc-block" data-sec="table13">
-      <div class="sec-title">گزیده جدول شناسایی و عملیات (صفحه ۱۳ جزوه — روی هر ردیف بزنید)</div>
-      <p><b>ستون ۱۶ (حائل در تشکیل قطار — فرمت A/B-C-D-E):</b> A (حائل از لکوموتیو بخار سوخت جامد)، B (حائل از لکوموتیو برقی، دیزل الکتریک یا بخار سوخت مایع)، C (حائل از لکوموتیو دالگاژ کننده)، D (حائل با واگن سرنشین‌دار)، E (حائل در مانور)[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span).<br>
-      <b>ستون ۱۷ (شرایط مانور در تپه مانوری):</b> A (با احتیاط از تپه رها شود در ظروف شیشه‌ای)، F (با احتیاط از تپه رها شود)، G (در واگن مخزندار از تپه رها نشود)، Z (از تپه رها نشود)[span_27](start_span)[span_27](end_span).</p>
+      <div class="sec-title">۴- جدول آرایش، جدول شناسایی ۱۷ ستونه و ستون‌های ۱۵ تا ۱۷ (صفحات ۱۲ تا ۱۶ جزوه)</div>
+
+      <div class="info-box" style="margin-bottom:8px;">
+        <b>۴-۱ جدول فاصله و آرایش هنگام جداسازی واگن‌ها و کانتینرها (صفحه ۱۲ جزوه):</b><br>
+        • علامت <b>خط تیره ( - )</b>: امکان حمل دو کلاس در کنار هم بدون تدابیر خاص و بدون نیاز به واگن حائل.<br>
+        • <b>اعداد ۱ و ۲</b>: نمایانگر تعداد واگن حائل مورد نیاز بین دو کلاس خطر در آرایش قطار.<br>
+        • علامت <b>ضربدر ( × )</b>: عدم امکان حمل مشترک در یک قطار.<br>
+        • <b>تقسیم‌بندی کلاس ۲ و ۳ در جدول:</b> در کلاس ۲: (a) غیرقابل اشتعال به جزء اکسیژن مایع با UN 2073، (b) قابل اشتعال، (at) غیرقابل اشتعال و سمی. در کلاس ۳: (a) درجه خطر زیاد، (b) درجه خطر متوسط، (c) درجه خطر کم. <b>استثنا:</b> در خصوص واگن‌های حامل بنزین، نفتا، نفت خام و نفت سفید، آرایش قطار مطابق مایعات سریع‌الاشتعال <code>3(a)</code> اعمال می‌گردد.
+      </div>
+
+      <p><b>۴-۲ جدول شناسایی و عملیات (۱۷ ستون — صفحه ۱۴ جزوه):</b><br>
+      ۱- کد UN | ۲- نام کالا | ۳- کلاس خطر | ۴- شماره ردیف در جدول ۱۰ ستونی SMGS | ۵- کد خطر | ۶- شماره NHM | ۷- شماره برچسب خطر | ۸- عبارت ستون ۱۱ بارنامه | ۹- گروه بسته‌بندی سازمان ملل | ۱۰- روش و نوع و کد بسته‌بندی | ۱۱- نوع حمل (کانتینر و واگن) | ۱۲- ممنوعیت بارگیری مشترک | ۱۳- دستورالعمل تانکرهای مولتی‌مودال | ۱۴- عبارت اضافی | <b>۱۵- شماره کارت احتیاطی</b> | <b>۱۶- حائل در تشکیل قطار</b> | <b>۱۷- شرایط مانور در تپه مانوری</b>.</p>
+
+      <p><b>۴-۲-۱ کارت احتیاطی (صفحه ۱۵ جزوه):</b> کتاب کارت احتیاطی بر اساس کد UN و نام کالا دسته‌بندی شده و شامل مشخصات ماده، خطرات جانی، وسایل حفاظت انفرادی، اقدامات هنگام نشت و ریزش، نحوه اطفای حریق، خنثی‌سازی و کمک‌های اولیه است و باید در اختیار واحد کنترل ترافیک و ایستگاه‌های تشکیلاتی قرار گیرد.</p>
+
+      <p><b>۴-۲-۲ ستون ۱۶ (حائل در تشکیل قطار — فرمت A/B-C-D-E):</b><br>
+      • <b>جایگاه A:</b> تعداد واگن حائل از لکوموتیو بخار با سوخت جامد.<br>
+      • <b>جایگاه B:</b> میزان حائل با لکوموتیو برقی، دیزل الکتریک یا لکوموتیو بخار با سوخت مایع.<br>
+      • <b>جایگاه C:</b> تعداد واگن حائل از لکوموتیو دالگاژ کننده با سوخت جامد (علامت <code>*</code> در کنار آن یعنی از تمام انواع لکوموتیو دالگاژ کننده).<br>
+      • <b>جایگاه D:</b> تعداد حائل مورد نیاز با واگن سرنشین‌دار.<br>
+      • <b>جایگاه E:</b> میزان حائل از لکوموتیو با سوخت جامد در عملیات مانور.</p>
+
+      <p><b>۴-۲-۳ ستون ۱۷ (شرایط مانور در تپه مانوری — صفحه ۱۶ جزوه):</b><br>
+      • <b>حرف A:</b> هنگام حمل در ظروف شیشه‌ای با احتیاط از تپه رها شود.<br>
+      • <b>حرف F:</b> با احتیاط از تپه رها شود.<br>
+      • <b>حرف G:</b> هنگام حمل با واگن مخزندار یا کانتینر مخزندار از تپه رها نشود.<br>
+      • <b>حرف Z:</b> از تپه رها نشود (رهاسازی از تپه مجاز نمی‌باشد).</p>
 
       <div class="tbl-wrap">
         <table>
@@ -1004,57 +995,70 @@
               <th>نام و مشخصات ماده</th>
               <th>کلاس خطر</th>
               <th>کد خطر</th>
+              <th>شماره NHM</th>
+              <th>شماره برچسب</th>
               <th>کارت احتیاطی</th>
               <th>ستون ۱۶ (حائل)</th>
               <th>ستون ۱۷ (تپه)</th>
             </tr>
           </thead>
           <tbody>
-            <tr onclick="applyCustomRow(1, '0027', '1-1', 'کلاس ۱ (مواد منفجره): باروت — کد خطر 1-1 / UN 0027')"><td>0027</td><td>باروت</td><td>1-1</td><td>1-1</td><td>113</td><td>جز کلاس ۱ و ۷</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(1, '0222', '1-1', 'کلاس ۱ (مواد منفجره): نیترات آمونیوم — کد خطر 1-1 / UN 0222')"><td>0222</td><td>نیترات آمونیوم</td><td>1-1</td><td>1-1</td><td>113</td><td>جز کلاس ۱ و ۷</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1267', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): نفت خام — کد خطر 30 و 33 / UN 1267')"><td>1267</td><td>نفت خام</td><td>3</td><td>30 و 33</td><td>305</td><td>0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1202', '30', 'کلاس ۳ (مایعات سریع‌الاشتعال): گازوئیل — کد خطر 30 / UN 1202')"><td>1202</td><td>گازوئیل</td><td>3</td><td>30</td><td>305</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1203', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): بنزین — کد خطر 33 / UN 1203')"><td>1203</td><td>بنزین</td><td>3</td><td>33</td><td>305</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1170', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): الکل اتیلیک — کد خطر 33 / UN 1170')"><td>1170</td><td>الکل اتیلیک</td><td>3</td><td>33</td><td>308</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1175', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): اتیل بنزن — کد خطر 33 / UN 1175')"><td>1175</td><td>اتیل بنزن</td><td>3</td><td>33</td><td>314</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1993', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): نفتا — کد خطر 33 / UN 1993')"><td>1993</td><td>نفتا</td><td>3</td><td>33</td><td>328</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(3, '1999', '30', 'کلاس ۳ (مایعات سریع‌الاشتعال): قیر — کد خطر 30 / UN 1999')"><td>1999</td><td>قیر</td><td>3</td><td>30</td><td>328</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(2, '1011', '23', 'کلاس ۲ (گازهای تحت فشار): بوتان گاز — کد خطر 23 / UN 1011')"><td>1011</td><td>بوتان گاز</td><td>2</td><td>23</td><td>206</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(2, '1971', '23', 'کلاس ۲ (گازهای تحت فشار): گاز طبیعی متراکم / متان — کد خطر 23 / UN 1971')"><td>1971</td><td>گاز طبیعی متراکم / متان</td><td>2</td><td>23</td><td>204 / 206</td><td>-</td><td>-</td></tr>
-            <tr onclick="applyCustomRow(4, '1325', '40', 'کلاس ۴ (جامدات قابل اشتعال): پنبه — کد خطر 40 / UN 1325')"><td>1325</td><td>پنبه</td><td>4-1</td><td>40</td><td>401</td><td>33-1-1-1</td><td>-</td></tr>
-            <tr onclick="applyCustomRow(4, '1334', '40', 'کلاس ۴ (جامدات قابل اشتعال): نفتالین — کد خطر 40 / UN 1334')"><td>1334</td><td>نفتالین</td><td>4-1</td><td>40</td><td>402</td><td>0-0-1-0</td><td>-</td></tr>
-            <tr onclick="applyCustomRow(4, '1350', '40', 'کلاس ۴ (جامدات قابل اشتعال): گوگرد — کد خطر 40 / UN 1350')"><td>1350</td><td>گوگرد</td><td>4-1</td><td>40</td><td>404</td><td>3/0-0-1-0</td><td>A</td></tr>
-            <tr onclick="applyCustomRow(4, '2217', '40', 'کلاس ۴ (جامدات قابل اشتعال): کنجاله — کد خطر 40 / UN 2217')"><td>2217</td><td>کنجاله</td><td>4-2</td><td>40</td><td>405</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(1, '0027', '1-1', 'کلاس ۱ (مواد منفجره): باروت — کد خطر 1-1 / UN 0027')"><td>0027</td><td>باروت</td><td>1-1</td><td>1-1</td><td>360200</td><td>1</td><td>113</td><td>جز کلاس ۱ و ۷</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(1, '0222', '1-1', 'کلاس ۱ (مواد منفجره): نیترات آمونیوم — کد خطر 1-1 / UN 0222')"><td>0222</td><td>نیترات آمونیوم</td><td>1-1</td><td>1-1</td><td>310230</td><td>1</td><td>113</td><td>جز کلاس ۱ و ۷</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1267', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): نفت خام — کد خطر 30 و 33 / UN 1267')"><td>1267</td><td>نفت خام</td><td>3</td><td>30 و 33</td><td>270900</td><td>3</td><td>305</td><td>0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1202', '30', 'کلاس ۳ (مایعات سریع‌الاشتعال): گازوئیل — کد خطر 30 / UN 1202')"><td>1202</td><td>گازوئیل</td><td>3</td><td>30</td><td>271000</td><td>3</td><td>305</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1203', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): بنزین — کد خطر 33 / UN 1203')"><td>1203</td><td>بنزین</td><td>3</td><td>33</td><td>271000</td><td>3</td><td>305</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1170', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): الکل اتیلیک — کد خطر 33 / UN 1170')"><td>1170</td><td>الکل اتیلیک</td><td>3</td><td>33</td><td>220890</td><td>3</td><td>308</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1175', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): اتیل بنزن — کد خطر 33 / UN 1175')"><td>1175</td><td>اتیل بنزن</td><td>3</td><td>33</td><td>290260</td><td>3</td><td>314</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1993', '33', 'کلاس ۳ (مایعات سریع‌الاشتعال): نفتا — کد خطر 33 / UN 1993')"><td>1993</td><td>نفتا</td><td>3</td><td>33</td><td>++++++</td><td>3</td><td>328</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(3, '1999', '30', 'کلاس ۳ (مایعات سریع‌الاشتعال): قیر — کد خطر 30 / UN 1999')"><td>1999</td><td>قیر</td><td>3</td><td>30</td><td>270600</td><td>3</td><td>328</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(2, '1011', '23', 'کلاس ۲ (گازهای تحت فشار): بوتان گاز — کد خطر 23 / UN 1011')"><td>1011</td><td>بوتان گاز</td><td>2</td><td>23</td><td>290110</td><td>3 ، 13</td><td>206</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(2, '1971', '23', 'کلاس ۲ (گازهای تحت فشار): گاز طبیعی متراکم / متان — کد خطر 23 / UN 1971')"><td>1971</td><td>گاز طبیعی متراکم / متان</td><td>2</td><td>23</td><td>271121</td><td>3 ، 13</td><td>204 / 206</td><td>-</td><td>-</td></tr>
+            <tr onclick="applyCustomRow(4, '1325', '40', 'کلاس ۴ (جامدات قابل اشتعال): پنبه — کد خطر 40 / UN 1325')"><td>1325</td><td>پنبه</td><td>4-1</td><td>40</td><td>-</td><td>4-1</td><td>401</td><td>33-1-1-1</td><td>-</td></tr>
+            <tr onclick="applyCustomRow(4, '1365', '40', 'کلاس ۴ (جامدات قابل اشتعال): پنبه خام (پارچه‌ای) / مرطوب — کد خطر 40 / UN 1365')"><td>1365</td><td>پنبه خام (پارچه‌ای) / مرطوب</td><td>4-2</td><td>40</td><td>520100</td><td>4-2</td><td>405 ، 401</td><td>3/3-1-1-1</td><td>-</td></tr>
+            <tr onclick="applyCustomRow(4, '1334', '40', 'کلاس ۴ (جامدات قابل اشتعال): نفتالین — کد خطر 40 / UN 1334')"><td>1334</td><td>نفتالین</td><td>4-1</td><td>40</td><td>270740</td><td>4-1</td><td>402</td><td>3/0-0-1-0</td><td>-</td></tr>
+            <tr onclick="applyCustomRow(4, '1350', '40', 'کلاس ۴ (جامدات قابل اشتعال): گوگرد — کد خطر 40 / UN 1350')"><td>1350</td><td>گوگرد</td><td>4-1</td><td>40</td><td>250300</td><td>4-1</td><td>404</td><td>3/0-0-1-0</td><td>A</td></tr>
+            <tr onclick="applyCustomRow(4, '2217', '40', 'کلاس ۴ (جامدات قابل اشتعال): کنجاله — کد خطر 40 / UN 2217')"><td>2217</td><td>کنجاله</td><td>4-2</td><td>40</td><td>2306</td><td>4-2</td><td>405</td><td>3/0-0-1-0</td><td>A</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- بخش ۵: بایدها و نبایدها -->
+    <!-- بخش ۵ جزوه: تمام بایدها و نبایدها (صفحات ۱۶ تا ۱۹ PDF) -->
     <div class="card doc-block" data-sec="safety">
-      <div class="sec-title">۵- بایدها و نبایدها (الزامات و محدودیت‌ها در مقررات حمل کالای خطرناک)</div>
+      <div class="sec-title">۵- بایدها و نبایدها (الزامات و محدودیت‌ها — صفحات ۱۶ تا ۱۹ جزوه)</div>
       <div class="warn-box">
         <ul>
-          <li>دپوی کالای خطرناک ویژه در ایستگاه‌های راه‌آهن به غیر از محل‌های اختصاصی تعیین‌شده ممنوع است[span_28](start_span)[span_28](end_span).</li>
-          <li>تخلیه و بارگیری باید در خطوط تعیین‌شده انجام، واگن‌ها دگار و به یکدیگر متصل، ترمز دستی بسته، با کفش خط مهار و با تابلوی ایست مسدود گردد[span_29](start_span)[span_29](end_span).</li>
-          <li>هنگام بارگیری، تخلیه یا مانور، استعمال دخانیات و افروختن چراغ یا آتش اکیداً ممنوع است[span_30](start_span)[span_30](end_span).</li>
-          <li>مانور واگن‌های حامل کالای خطرناک ویژه با دست اکیداً ممنوع است و زنجیر قلاب باید طوری بسته شود که تامپون‌ها کاملاً تماس داشته باشند[span_31](start_span)[span_31](end_span).</li>
-          <li>حرکت دادن واگن‌های حامل کالای خطرناک ویژه با سایر واگن‌ها و همچنین <b>مانور گسیخته</b> اکیداً ممنوع است[span_32](start_span)[span_32](end_span).</li>
-          <li>حداکثر سرعت مانور واگن‌های حامل کالای خطرناک <b>۱۵ کیلومتر در ساعت</b> می‌باشد[span_33](start_span)[span_33](end_span).</li>
-          <li>توقف واگن‌های حامل کالای خطرناک ویژه روی گودال‌های تعمیرات و سرویس یا مجاورت خطوط کارخانجات ممنوع است[span_34](start_span)[span_34](end_span).</li>
-          <li>اعزام واگن‌های حامل کالای خطرناک ویژه با قطارهای متراژی، واگن‌های خارج از گاباری، قطارهای حامل سایر کالاهای خطرناک، قطارهای باری غیرمستقیم و قطارهای مسافری و مختلط ممنوع است[span_35](start_span)[span_35](end_span)[span_36](start_span)[span_36](end_span).</li>
-          <li>واگن‌های حامل کالای خطرناک ویژه باید حداقل <b>۸ محور</b> از لکوموتیو فاصله داشته باشند و حداقل یک واگن باردار مسقف یا لبه بلند (یا دو واگن خالی) از واگن‌های حامل ریل، تیرآهن و لوله فاصله داشته باشند[span_37](start_span)[span_37](end_span).</li>
-          <li>میزان ترمز دستی کافی برای توقف کالاهای خطرناک ویژه <b>دو برابر</b> شرایط معمول می‌باشد[span_38](start_span)[span_38](end_span).</li>
-          <li>حمل واگن‌های حامل مایعات سریع‌الاشتعال (کلاس ۳) با واگن حامل پنبه در یک قطار ممنوع است[span_39](start_span)[span_39](end_span).</li>
-          <li>در واگن‌های کف چوبی باید از کفش ترمز کامپوزیت استفاده گردد؛ در غیر این صورت استفاده از ترمز هوا ممنوع بوده و بیش از <b>۱۲ محور متوالی</b> بدون ترمز نباید در یک قسمت قرار گیرد (و در کالای خطرناک ویژه حداکثر ۳ نقطه ۱۲ محور یعنی ۳۶ محور)[span_40](start_span)[span_40](end_span).</li>
+          <li>کالای خطرناک در صورتی برای حمل قبول می‌شود که اولاً وسایل مخصوص حمل آن‌ها را راه‌آهن داشته باشد و ثانیاً طوری بسته‌بندی شوند که از مخاطره محفوظ بمانند؛ چنانچه خطری روی داد و همه یا قسمتی از محمولات از بین رفت جبران خسارت بر عهده راه‌آهن نیست.</li>
+          <li>دپوی کالای خطرناک ویژه در ایستگاه‌های راه‌آهن به غیر از محل‌های اختصاصی که از قبل تعیین شده ممنوع است و باید به محض واگذاری واگن نسبت به تخلیه و بارگیری یا حمل آن اقدام گردد.</li>
+          <li>قبل از واگذاری واگن جهت بارگیری کالای خطرناک، باید واگن‌ها کاملاً بازدید و از هر نظر سالم و بدون عیب باشند.</li>
+          <li>تخلیه و بارگیری کالای خطرناک باید در خطوط تعیین‌شده ایستگاه‌ها انجام و واگن‌های واگذار شده دگار و به یکدیگر متصل و ترمز دستی آن‌ها بسته شده باشد و به وسیله کفش خط مهار شوند و با گذاردن تابلوی ایست خط مذکور مسدود گردد (در صورت عدم امکان اتصال واگن‌ها، هر گروه با بستن ترمز دستی و کفش خط مهار گردد).</li>
+          <li>هنگام بارگیری و تخلیه یا مانور واگن‌های حامل کالای خطرناک، استعمال دخانیات و افروختن چراغ یا آتش در نزدیکی واگن یا محوطه اکیداً ممنوع است.</li>
+          <li>مانور واگن‌های حامل کالای خطرناک ویژه به وسیله دست اکیداً ممنوع است و هنگام مانور باید زنجیر قلاب این قبیل واگن‌ها طوری بسته شوند که تامپون‌ها به یکدیگر کاملاً تماس داشته باشند.</li>
+          <li>حرکت دادن واگن‌های حامل کالای خطرناک ویژه با سایر واگن‌ها به هنگام مانور و همچنین <b>مانور گسیخته</b> اکیداً ممنوع است.</li>
+          <li>عمل بارگیری و تخلیه مواد قابل انفجار و محترقه باید در روشنایی یا هنگام روز انجام گیرد و در مناطق گرم باید صبح زود یا مقارن غروب و در سایر مواقع حتی‌الامکان در سایه صورت پذیرد.</li>
+          <li>تخلیه و بارگیری کالاهای خطرناک و ویژه در سکو یا خط انبار کالای ایستگاه مجاز نبوده و باید در دورترین خط و دور از ابنیه و اماکن راه‌آهن انجام پذیرد.</li>
+          <li>مانور واگن‌های حامل کالای خطرناک حداکثر با سرعت <b>۱۵ کیلومتر در ساعت</b> می‌باشد.</li>
+          <li>توقف واگن‌های حامل کالای خطرناک ویژه در روی گودال‌های مخصوص تعمیرات و سرویس لکوموتیو و واگن‌ها یا در مجاورت خطوط کارخانجات ممنوع است.</li>
+          <li>مانور قطارهای حامل کالای خطرناک ویژه در ایستگاه‌های بین‌راهی ممنوع بوده به جز موارد تعمیری واگن یا خرابی لکوموتیو که در این صورت باید مراتب طی تلفنگرام به اطلاع کنترل ترافیک منطقه رسانده شود و کنترل پس از کسب تکلیف از معاونت فنی دستورات لازم را صادر می‌نماید.</li>
+          <li>تعمیر واگن‌های حامل کالای خطرناک ویژه با مراقبت و اولویت انجام می‌شود و باید از هرگونه جوشکاری روی واگن قبل از تخلیه و پاکسازی کامل محموله خودداری گردد و کنترل موظف است پس از تعمیر، با اولین قطار ممکن این قبیل واگن‌ها را اعزام نماید.</li>
+          <li>توقف لکوموتیو در مجاورت محل بارگیری و تخلیه و انبارهای کالای خطرناک ویژه و محل توقف واگن‌های آن‌ها اکیداً ممنوع است و چنانچه عبور لکوموتیو ضرورت پیدا کند، باید از تخلیه و بارگیری مطلقاً خودداری شود و حتی‌المقدور روی محمولات را با برزنت پوشانیده و درب واگن یا انبار نیز بسته باشد.</li>
+          <li>اعزام واگن‌های حامل کالای خطرناک ویژه در شرایط زیر ممنوع است: با قطارهای متراژی، با واگن‌های خارج از گاباری، با قطارهای حامل سایر کالاهای خطرناک، با قطارهای باری غیرمستقیم که در بین راه برنامه مانور دارد، و با قطارهای مسافری و مختلط.</li>
+          <li>واگن‌های حامل کالای خطرناک ویژه باید حداقل <b>۸ محور</b> از لکوموتیو فاصله داشته باشند و حداقل یک واگن باردار مسقف یا لبه بلند یا دو واگن خالی از واگن‌های حامل ریل، تیرآهن، لوله و امثال آن فاصله داشته باشند.</li>
+          <li>تشکیل و حرکت قطارهای حامل کالای خطرناک ویژه با نظارت و تایید قبلی کنترل مرکزی خواهد بود و ایستگاه مبدا باید با تلفنگرام از طریق کنترل ترافیک منطقه به کلیه ایستگاه‌ها و کنترل مناطق مسیر اطلاع‌رسانی نماید.</li>
+          <li>متوقف نمودن و انفصال واگن‌های حامل کالاهای خطرناک در ایستگاه‌های غیرتشکیلاتی در طول مسیر ممنوع است؛ در صورت بروز سانحه یا مسدودی، توقف باید در خطوط دور از ساختمان‌ها و ابنیه با بستن ترمزهای دستی (برای کالای خطرناک ویژه میزان ترمز دستی کافی <b>دو برابر</b> شرایط معمول است)، گذاردن کفش خط و نصب تابلوی ایست انجام شود.</li>
+          <li>مسئول یا متصدی ترافیک ایستگاه موظف است قبل از انجام عملیات مانور با واگن‌های حامل کالاهای خطرناک، سرمانورچی را در جریان امر قرار داده و ایشان نیز لکوموتیوران را مطلع نماید.</li>
+          <li>حمل واگن‌های حامل مایعات سریع‌الاشتعال (کلاس ۳) با واگن حامل پنبه در یک قطار ممنوع است.</li>
+          <li>در واگن‌های حامل کالاهای خطرناک که کف آن‌ها چوبی است بایستی از کفش ترمز کامپوزیت استفاده گردد؛ در غیر این صورت استفاده از ترمز هوای این گونه واگن‌ها ممنوع بوده و بیش از <b>۱۲ محور متوالی</b> واگن بدون ترمز نبایستی در یک قسمت از قطار قرار گیرد (در خصوص کالای خطرناک ویژه حداکثر ۳ نقطه ۱۲ محور یعنی <b>۳۶ محور</b> با رعایت شرط ۱۲ محور به صورت شیر ترمز بسته).</li>
+          <li>رئیس قطار باید قبل از حرکت قطار از ایستگاه ضمن کنترل علائم خطر و برچسب‌های الصاقی روی بدنه واگن، مراتب خطرناک بودن محموله را به اطلاع لکوموتیوران رسانده و چنانچه واگنی فاقد علائم و برچسب خطر باشد، پس از مخابره تلفنگرام تا اولین ایستگاه تشکیلاتی ادامه سیر داده و حرکت آن از ایستگاه تشکیلاتی بدون رفع نواقص ممنوع است.</li>
         </ul>
       </div>
     </div>
 
-    <!-- بخش ۶: لوزی خطر NFPA -->
+    <!-- بخش ۶ و ۷ جزوه: لوزی خطر NFPA (صفحات ۱۹ تا ۲۱ PDF) -->
     <div class="card doc-block" data-sec="nfpa">
-      <div class="sec-title">۶- لوزی خطر شیمیایی (صفحات ۱۹ و ۲۰ جزوه)</div>
-      <p>هر قسمت با یک رنگ خاص که مشخص‌کننده نوع خطر و یک عدد از <b>۰ تا ۴</b> که نشان‌دهنده شدت خطر است مشخص می‌گردد (هرچه عدد بزرگ‌تر باشد خطر بیشتر است)[span_41](start_span)[span_41](end_span).</p>
+      <div class="sec-title">۶ و ۷- لوزی خطر شیمیایی (صفحات ۱۹ تا ۲۱ جزوه)</div>
+      <p>هر قسمت با یک رنگ خاص که مشخص‌کننده نوع خطر و یک عدد از <b>۰ تا ۴</b> که نشان‌دهنده شدت خطر است مشخص می‌گردد (هرچه عدد بزرگ‌تر باشد خطر بیشتر است).</p>
 
       <div class="svg-wrap">
         <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
@@ -1080,45 +1084,45 @@
 
         <div class="ctrl-row" style="margin-top:8px; text-align:right;">
           <div class="ctrl-group">
-            <label>قرمز (F — خطرات آتش‌گیری):</label>
+            <label>۷-۱ قرمز — F (FLAMABILITY / خطرات آتش‌گیری):</label>
             <select id="selF" onchange="updateNfpa()">
               <option value="۰-۴">پیش‌فرض (۰-۴)</option>
-              <option value="۰">۰ — قابل اشتعال نمی‌باشد</option>
-              <option value="۱">۱ — در مجاورت گرمای نسبتاً زیاد قابل اشتعال است</option>
-              <option value="۲">۲ — در گرمای متوسط به نقطه اشتعال می‌رسد</option>
-              <option value="۳">۳ — در شرایط هوای معمولی مشتعل می‌شود</option>
-              <option value="۴">۴ — قابلیت اشتعال بسیار بالا و خطر انفجار بخارات</option>
+              <option value="۰">عدد ۰ — این ماده قابل اشتعال نمی‌باشد</option>
+              <option value="۱">عدد ۱ — ماده در مجاورت گرمای نسبتاً زیاد قابل اشتعال است</option>
+              <option value="۲">عدد ۲ — ماده در گرمای متوسط به نقطه اشتعال می‌رسد و خطر آتش‌سوزی دارد</option>
+              <option value="۳">عدد ۳ — ماده در شرایط هوای معمولی مشتعل می‌شود</option>
+              <option value="۴">عدد ۴ — قابلیت اشتعال بسیار بالا و مخلوط گاز یا بخارات آن در هوا خطر انفجار و آتش‌سوزی دارد</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label>آبی (H — خطرات جانی و بهداشتی):</label>
+            <label>۷-۳ آبی — H (HEALTH / خطرات جانی و بهداشتی):</label>
             <select id="selH" onchange="updateNfpa()">
               <option value="۰-۴">پیش‌فرض (۰-۴)</option>
-              <option value="۰">۰ — در حال اشتعال نیز خطر خاصی ندارد</option>
-              <option value="۱">۱ — خطر جزئی برای بدن (استفاده از دستگاه تنفسی)</option>
-              <option value="۲">۲ — برای تندرستی خطرناک است (با دستگاه تنفسی)</option>
-              <option value="۳">۳ — بسیار آلاینده و خطرناک (البسه ویژه و کپسول هوا)</option>
-              <option value="۴">۴ — استنشاق مقدار کمی گاز یا بخار منجر به مرگ می‌شود</option>
+              <option value="۰">عدد ۰ — ماده در حال اشتعال نیز خطر خاصی برای تندرستی ندارد</option>
+              <option value="۱">عدد ۱ — ماده خطر جزئی برای بدن دارد و بهتر است با دستگاه‌های تنفسی وارد محوطه شد</option>
+              <option value="۲">عدد ۲ — ماده برای تندرستی خطرناک است ولی می‌توان با دستگاه‌های تنفسی وارد محوطه شد</option>
+              <option value="۳">عدد ۳ — بسیار آلاینده و خطرناک است و باید با البسه استحفاظی ویژه و کپسول هوای فشرده وارد شد</option>
+              <option value="۴">عدد ۴ — استنشاق مقدار کمی از گاز یا بخارات متصاعد شده از این ماده می‌تواند منجر به مرگ شود</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label>زرد (RA — خطرات واکنش شیمیایی):</label>
+            <label>۷-۲ زرد — RA (REACTION / خطرات واکنش شیمیایی):</label>
             <select id="selRA" onchange="updateNfpa()">
               <option value="۰-۴">پیش‌فرض (۰-۴)</option>
-              <option value="۰">۰ — دارای خواص ثابت (حتی در مجاورت آتش)</option>
-              <option value="۱">۱ — در شرایط عادی دارای خواص ثابت است</option>
-              <option value="۲">۲ — آمادگی واکنش شدید در دما و فشار بالا</option>
-              <option value="۳">۳ — با ضربه، گرما یا آب واکنش و انفجار شدید می‌دهد</option>
-              <option value="۴">۴ — خاصیت آتش‌گیری و انفجار سریع در شرایط متعارف</option>
+              <option value="۰">عدد ۰ — ماده دارای خواص ثابت است و حتی در مجاورت آتش واکنش انجام نمی‌دهد</option>
+              <option value="۱">عدد ۱ — ماده در شرایط عادی دارای خواص ثابت است</option>
+              <option value="۲">عدد ۲ — آمادگی واکنش شدید نهفته دارد و در درجه حرارت بالا و فشار زیاد شدیدا واکنش نشان می‌دهد</option>
+              <option value="۳">عدد ۳ — در اثر ضربه، اصطکاک، شوک قوی یا گرما ایجاد انفجار و آتش‌سوزی شدید می‌کند و با آب واکنش شدید می‌دهد</option>
+              <option value="۴">عدد ۴ — ماده خاصیت آتش‌گیری و انفجار سریع دارد و در شرایط متعارف و فشار معمولی ایجاد انفجار می‌کند</option>
             </select>
           </div>
           <div class="ctrl-group">
-            <label>سفید (خطرات ویژه یا اطلاعات مخصوص):</label>
+            <label>۷-۴ سفید (خطرات ویژه یا اطلاعات مخصوص):</label>
             <select id="selW" onchange="updateNfpa()">
               <option value="W">W (خط‌خورده) — خطر استفاده از آب در اطفای حریق</option>
-              <option value="OXY">OXY — نشان‌دهنده ماده اکسیدکننده</option>
+              <option value="OXY">OXY — نشان‌دهنده اکسیدکننده</option>
               <option value="*">* — به معنی ماده رادیواکتیو می‌باشد</option>
-              <option value="">خالی — ماده هیچ خطر ویژه ندارد</option>
+              <option value="">خالی — ماده هیچ خطری ندارد</option>
             </select>
           </div>
         </div>
@@ -1253,8 +1257,8 @@
         num: '5.1',
         numColor: '#111827',
         kemler: '50',
-        un: '1942',
-        caption: 'کلاس ۵: مواد اکسیدکننده (نیترات آمونیوم — کد ۵۰ / UN 1942)'
+        un: '----',
+        caption: 'کلاس ۵: مواد اکسیدکننده (کد خطر عمومی کلاس ۵: ۵۰)'
       },
       6: {
         wagon: 'tank',
@@ -1269,8 +1273,8 @@
         num: '6',
         numColor: '#111827',
         kemler: '60',
-        un: '2810',
-        caption: 'کلاس ۶: مواد سمی و عفونی (مواد سمی ۶-۱ — کد خطر ۶۰ / UN 2810)'
+        un: '----',
+        caption: 'کلاس ۶: مواد سمی و عفونی (کد خطر عمومی کلاس ۶: ۶۰)'
       },
       7: {
         wagon: 'box',
@@ -1285,8 +1289,8 @@
         num: '7',
         numColor: '#111827',
         kemler: '70',
-        un: '2912',
-        caption: 'کلاس ۷: مواد رادیواکتیو (کالای خطرناک ویژه — کد خطر ۷۰ / UN 2912)'
+        un: '----',
+        caption: 'کلاس ۷: مواد رادیواکتیو — کالای خطرناک ویژه (کد خطر عمومی: ۷۰)'
       },
       8: {
         wagon: 'tank',
@@ -1301,8 +1305,8 @@
         num: '8',
         numColor: '#ffffff',
         kemler: '80',
-        un: '1830',
-        caption: 'کلاس ۸: مواد سوزآور و خورنده (اسید سولفوریک — کد خطر ۸۰ / UN 1830)'
+        un: '----',
+        caption: 'کلاس ۸: مواد سوزآور و خورنده (کد خطر عمومی کلاس ۸: ۸۰)'
       },
       9: {
         wagon: 'box',
@@ -1317,8 +1321,8 @@
         num: '9',
         numColor: '#111827',
         kemler: '90',
-        un: '3082',
-        caption: 'کلاس ۹: سایر مواد و محصولات خطرناک (کد خطر ۹۰ / UN 3082)'
+        un: '----',
+        caption: 'کلاس ۹: سایر مواد و محصولات خطرناک (کد خطر عمومی کلاس ۹: ۹۰)'
       }
     };
 
@@ -1370,16 +1374,16 @@
     function decodeKemler() {
       const val = document.getElementById('kemlerSelect').value;
       const map = {
-        '33': '<b>کد ۳۳:</b> تکرار رقم ۳ نشانه شدت خطر در کلاس ۳ (مایعات سریع‌الاشتعال مانند بنزین UN 1203، الکل اتیلیک UN 1170 و نفتا UN 1993).',
-        '30': '<b>کد ۳۰:</b> رقم اول ۳ (مایعات قابل اشتعال) و رقم دوم صفر یعنی ماده فقط خطرات همان کلاس را دارد (مانند گازوئیل UN 1202 و قیر UN 1999).',
+        '33': '<b>کد ۳۳:</b> تکرار رقم ۳ نشانه شدت خطر در کلاس ۳ (مایعات سریع‌الاشتعال مانند بنزین UN 1203، الکل اتیلیک UN 1170، اتیل بنزن UN 1175 و نفتا UN 1993).',
+        '30': '<b>کد ۳۰:</b> رقم اول ۳ (مایعات قابل اشتعال) و رقم دوم صفر یعنی ماده فقط خطرات همان کلاس را دارد (مانند گازوئیل UN 1202، نفت خام UN 1267 و قیر UN 1999).',
         '23': '<b>کد ۲۳:</b> رقم اول ۲ (گازهای تحت فشار) و رقم دوم ۳ (قابل اشتعال) — مانند بوتان گاز UN 1011 و گاز طبیعی متراکم / متان UN 1971.',
-        '40': '<b>کد ۴۰:</b> رقم اول ۴ (جامدات قابل اشتعال) و رقم دوم صفر (بدون خطر فرعی) — مانند گوگرد UN 1350، پنبه UN 1325 و نفتالین UN 1334.',
-        '50': '<b>کد ۵۰:</b> رقم اول ۵ (مواد اکسیدکننده) و رقم دوم صفر — مانند نیترات آمونیوم UN 1942.',
-        '60': '<b>کد ۶۰:</b> رقم اول ۶ (مواد سمی) و رقم دوم صفر.',
+        '40': '<b>کد ۴۰:</b> رقم اول ۴ (جامدات قابل اشتعال) و رقم دوم صفر یعنی فقط خطرات همان کلاس را دارد (مانند گوگرد UN 1350، پنبه UN 1325، نفتالین UN 1334 و کنجاله UN 2217).',
+        '50': '<b>کد ۵۰:</b> رقم اول ۵ (مواد اکسیدکننده) و رقم دوم صفر یعنی ماده فقط خطرات همان کلاس را دارد.',
+        '60': '<b>کد ۶۰:</b> رقم اول ۶ (مواد سمی) و رقم دوم صفر یعنی ماده فقط خطرات همان کلاس را دارد.',
         '70': '<b>کد ۷۰:</b> رقم اول ۷ (مواد رادیواکتیو — کالای خطرناک ویژه) و رقم دوم صفر.',
-        '80': '<b>کد ۸۰:</b> رقم اول ۸ (مواد سوزآور و خورنده) و رقم دوم صفر — مانند اسید سولفوریک UN 1830.',
+        '80': '<b>کد ۸۰:</b> رقم اول ۸ (مواد سوزآور و خورنده) و رقم دوم صفر یعنی ماده فقط خطرات همان کلاس را دارد.',
         '90': '<b>کد ۹۰:</b> رقم اول ۹ (سایر مواد و محصولات خطرناک) و رقم دوم صفر.',
-        'X': '<b>حرف X در کنار عدد:</b> بیانگر این است که ماده با آب واکنش خطرناک می‌دهد و تماس آن با آب ممنوع است.'
+        'X': '<b>حرف X در کنار عدد:</b> بیانگر این است که ماده با آب واکنش خطرناک می‌دهد.'
       };
       document.getElementById('kemlerResult').innerHTML = map[val] || '';
     }
