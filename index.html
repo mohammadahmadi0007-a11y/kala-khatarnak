@@ -223,18 +223,19 @@
 
     /* چیدمان دقیق ردیف‌های برچسب مطابق صفحات 6 و 7 PDF */
     .pdf-rows-box {
-      background: #0f0a21;
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: #ffffff;
+      border: 2px solid var(--gold);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       margin-top: 8px;
+      color: #111827;
     }
     .pdf-row {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 4px;
-      border-bottom: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 10px 2px 8px;
+      border-bottom: 1.5px solid #93c5fd;
     }
     .pdf-row:last-child {
       border-bottom: none;
@@ -242,39 +243,39 @@
     .pdf-diamonds {
       display: flex;
       flex-direction: row;
-      direction: ltr; /* ترتیب چپ به راست دقیقاً مثل PDF */
+      direction: ltr;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px;
     }
     .pdf-diamonds svg {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       display: block;
     }
     @media (min-width: 440px) {
       .pdf-diamonds svg {
-        width: 92px;
-        height: 92px;
+        width: 96px;
+        height: 96px;
       }
     }
     .pdf-row-label {
-      align-self: flex-start; /* سمت راست در حالت RTL دقیقاً مثل PDF */
-      margin-top: 4px;
-      font-size: 0.78rem;
+      align-self: flex-start;
+      margin-top: 2px;
+      font-size: 0.8rem;
       font-weight: bold;
-      color: var(--gold);
-      padding-right: 6px;
+      color: #111827;
+      padding-right: 8px;
     }
     .pdf-dual-labels {
       width: 100%;
       display: flex;
       justify-content: space-around;
-      margin-top: 4px;
-      font-size: 0.78rem;
+      margin-top: 2px;
+      font-size: 0.8rem;
       font-weight: bold;
-      color: var(--gold);
+      color: #111827;
     }
 
     .ctrl-row {
@@ -397,15 +398,17 @@
               <rect x="48" y="34" width="304" height="106" rx="48"/>
             </clipPath>
             <clipPath id="wDiaClip">
-              <rect x="-31" y="-31" width="62" height="62"/>
+              <polygon points="0,-44 44,0 0,44 -44,0"/>
             </clipPath>
-            <pattern id="wPat41" width="10" height="62" patternUnits="userSpaceOnUse">
-              <rect x="0" y="0" width="5" height="62" fill="#dc2626"/>
-              <rect x="5" y="0" width="5" height="62" fill="#ffffff"/>
+            <!-- خطوط عمودی واقعی قرمز و سفید برای کلاس 4.1 -->
+            <pattern id="wPat41" width="12" height="88" patternUnits="userSpaceOnUse" x="-44" y="-44">
+              <rect x="0" y="0" width="6" height="88" fill="#ffffff"/>
+              <rect x="6" y="0" width="6" height="88" fill="#dc2626"/>
             </pattern>
-            <pattern id="wPat9" width="8" height="50" patternUnits="userSpaceOnUse">
-              <rect x="0" y="0" width="4" height="50" fill="#111827"/>
-              <rect x="4" y="0" width="4" height="50" fill="#ffffff"/>
+            <!-- خطوط عمودی واقعی سیاه و سفید برای نیمه بالای کلاس 9 -->
+            <pattern id="wPat9" width="12" height="44" patternUnits="userSpaceOnUse" x="-44" y="-44">
+              <rect x="0" y="0" width="6" height="44" fill="#ffffff"/>
+              <rect x="6" y="0" width="6" height="44" fill="#111827"/>
             </pattern>
           </defs>
 
@@ -460,53 +463,61 @@
             <text id="svgUn" x="46" y="57" fill="#111827" font-size="19" font-weight="bold" text-anchor="middle" font-family="monospace">1203</text>
           </g>
 
-          <!-- لوزی برچسب خطر استاندارد روی بدنه واگن -->
+          <!-- لوزی برچسب خطر دقیق با تقسیم افقی روی بدنه واگن -->
           <g class="diamond-anim">
             <g transform="translate(268, 87)">
-              <g transform="rotate(45)" clip-path="url(#wDiaClip)">
-                <rect id="wDiaTop" x="-31" y="-31" width="62" height="62" fill="#dc2626"/>
-                <polygon id="wDiaBot" points="-31,31 31,-31 31,31" fill="#dc2626"/>
+              <g clip-path="url(#wDiaClip)">
+                <!-- مثلث بالا (y: -44 تا 0) -->
+                <rect id="wDiaTop" x="-44" y="-44" width="88" height="44" fill="#dc2626"/>
+                <!-- مثلث پایین (y: 0 تا 44) -->
+                <rect id="wDiaBot" x="-44" y="0" width="88" height="44" fill="#dc2626"/>
+                <line id="wHorizLine" x1="-44" y1="0" x2="44" y2="0" stroke="none" stroke-width="1"/>
               </g>
-              <g transform="rotate(45)">
-                <rect x="-31" y="-31" width="62" height="62" fill="none" stroke="#ffffff" stroke-width="2.4"/>
-                <rect x="-26.5" y="-26.5" width="53" height="53" fill="none" stroke="#111827" stroke-width="1.4"/>
-              </g>
+              <!-- حاشیه سفید و مشکی استاندارد -->
+              <polygon points="0,-44 44,0 0,44 -44,0" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+              <polygon points="0,-39 39,0 0,39 -39,0" fill="none" stroke="#111827" stroke-width="1.4"/>
 
+              <!-- نمادهای دقیق هر کلاس -->
               <g id="sym1" style="display:none;">
-                <circle cx="0" cy="-19" r="5.5" fill="#111827"/>
-                <path d="M0 -19 L-13 -28 M0 -19 L13 -28 M0 -19 L-15 -16 M0 -19 L15 -16 M0 -19 L-7 -32 M0 -19 L7 -32" stroke="#111827" stroke-width="2"/>
+                <circle cx="0" cy="-21" r="5" fill="#111827"/>
+                <path d="M0 -21 L-12 -30 M0 -21 L12 -30 M0 -21 L-14 -18 M0 -21 L14 -18 M0 -21 L-6 -34 M0 -21 L6 -34" stroke="#111827" stroke-width="1.8"/>
               </g>
               <g id="symFlame">
-                <path d="M0 -30 C-7 -21 -8 -15 0 -10 C8 -15 7 -21 0 -30 Z" fill="#111827"/>
+                <path d="M0 -33 C-6 -24 -7 -17 0 -11 C7 -17 6 -24 0 -33 Z" fill="#111827"/>
+                <path d="M-5 -25 C-9 -19 -8 -14 -2 -11 M5 -25 C9 -19 8 -14 2 -11" stroke="#111827" stroke-width="1.6" fill="none"/>
               </g>
               <g id="symOxy" style="display:none;">
                 <circle cx="0" cy="-17" r="6" fill="none" stroke="#111827" stroke-width="2"/>
-                <path d="M0 -30 C-4 -25 -4 -23 0 -23 C4 -23 4 -25 0 -30 Z" fill="#111827"/>
+                <path d="M0 -32 C-4 -26 -4 -23 0 -23 C4 -23 4 -26 0 -32 Z" fill="#111827"/>
+                <path d="M-5 -28 C-8 -23 -7 -21 -4 -21 M5 -28 C8 -23 7 -21 4 -21" stroke="#111827" stroke-width="1.5" fill="none"/>
               </g>
               <g id="symToxic" style="display:none;">
-                <circle cx="0" cy="-22" r="5.5" fill="none" stroke="#111827" stroke-width="1.6"/>
-                <line x1="-8" y1="-12" x2="8" y2="-16" stroke="#111827" stroke-width="1.6"/>
-                <line x1="-8" y1="-16" x2="8" y2="-12" stroke="#111827" stroke-width="1.6"/>
+                <circle cx="0" cy="-23" r="5.5" fill="none" stroke="#111827" stroke-width="1.6"/>
+                <circle cx="-2" cy="-24" r="1" fill="#111827"/><circle cx="2" cy="-24" r="1" fill="#111827"/>
+                <line x1="-9" y1="-12" x2="9" y2="-16" stroke="#111827" stroke-width="1.6"/>
+                <line x1="-9" y1="-16" x2="9" y2="-12" stroke="#111827" stroke-width="1.6"/>
               </g>
               <g id="symRad" style="display:none;">
-                <circle cx="0" cy="-19" r="2.6" fill="#111827"/>
-                <path d="M0 -19 L-7 -27 A9 9 0 0 1 7 -27 Z" fill="#111827"/>
-                <path d="M0 -19 L-9 -15 A9 9 0 0 0 -4 -9 Z" fill="#111827"/>
-                <path d="M0 -19 L9 -15 A9 9 0 0 1 4 -9 Z" fill="#111827"/>
+                <circle cx="0" cy="-21" r="2.6" fill="#111827"/>
+                <path d="M0 -21 L-7 -30 A10 10 0 0 1 7 -30 Z" fill="#111827"/>
+                <path d="M0 -21 L-10 -16 A10 10 0 0 0 -4 -10 Z" fill="#111827"/>
+                <path d="M0 -21 L10 -16 A10 10 0 0 1 4 -10 Z" fill="#111827"/>
               </g>
               <g id="symCorr" style="display:none;">
-                <rect x="-14" y="-26" width="10" height="3.8" rx="1.5" transform="rotate(-28 -9 -24)" fill="#111827"/>
-                <circle cx="-13" cy="-18" r="1.2" fill="#111827"/>
-                <rect x="-18" y="-14" width="12" height="3" fill="#111827"/>
-                <rect x="4" y="-26" width="10" height="3.8" rx="1.5" transform="rotate(28 9 -24)" fill="#111827"/>
-                <circle cx="13" cy="-18" r="1.2" fill="#111827"/>
-                <path d="M5 -12 L16 -12 L18 -9 L5 -9 Z" fill="#111827"/>
+                <rect x="-15" y="-26" width="11" height="3.8" rx="1.5" transform="rotate(-28 -9 -24)" fill="#111827"/>
+                <circle cx="-14" cy="-17" r="1.2" fill="#111827"/>
+                <rect x="-19" y="-12" width="12" height="3" fill="#111827"/>
+                <rect x="4" y="-26" width="11" height="3.8" rx="1.5" transform="rotate(28 9 -24)" fill="#111827"/>
+                <circle cx="14" cy="-17" r="1.2" fill="#111827"/>
+                <path d="M5 -10 L17 -10 L19 -7 L5 -7 Z" fill="#111827"/>
               </g>
 
-              <rect id="wTxtBg" x="-23" y="-6" width="46" height="16" fill="#ffffff" opacity="0" rx="2"/>
-              <text id="wDiaText1" x="0" y="0.5" fill="#111827" font-size="6.6" font-weight="bold" text-anchor="middle">FLAMMABLE</text>
+              <!-- نوار سفید متن کلاس 8 و 9 -->
+              <rect id="wWhiteBand" x="-30" y="-1" width="60" height="9" fill="#ffffff" style="display:none;"/>
+
+              <text id="wDiaText1" x="0" y="0" fill="#111827" font-size="6.8" font-weight="bold" text-anchor="middle">FLAMMABLE</text>
               <text id="wDiaText2" x="0" y="8.5" fill="#111827" font-size="7" font-weight="bold" text-anchor="middle">LIQUID</text>
-              <text id="wDiaNum" x="0" y="30" fill="#111827" font-size="11.5" font-weight="bold" text-anchor="middle">3</text>
+              <text id="wDiaNum" x="0" y="31" fill="#111827" font-size="11.5" font-weight="bold" text-anchor="middle">3</text>
             </g>
           </g>
         </svg>
@@ -549,108 +560,118 @@
       </div>
     </div>
 
-    <!-- بخش ۲: آرایش و ترتیب دقیق تمام برچسب‌های صفحات ۶ و ۷ PDF -->
+    <!-- بخش ۲: آرایش، ترتیب و رسم میلی‌متری تمام برچسب‌های صفحات ۶ و ۷ PDF -->
     <div class="card doc-block" data-sec="sublabels">
       <div class="sec-title">۳-۱-۱ شکل برچسب‌های خطر بر اساس کلاس‌های خطر (دقیقاً مطابق صفحات ۶ و ۷ جزوه)</div>
 
       <div class="pdf-rows-box">
+        <svg width="0" height="0" style="position:absolute;">
+          <defs>
+            <clipPath id="diaClip100">
+              <polygon points="50,4 96,50 50,96 4,50"/>
+            </clipPath>
+            <!-- خطوط عمودی قرمز و سفید کلاس 4.1 -->
+            <pattern id="patVert41" width="12" height="100" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="6" height="100" fill="#ffffff"/>
+              <rect x="6" y="0" width="6" height="100" fill="#dc2626"/>
+            </pattern>
+            <!-- خطوط عمودی سیاه و سفید نیمه بالای کلاس 9 -->
+            <pattern id="patVert9" width="11" height="50" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="5.5" height="50" fill="#ffffff"/>
+              <rect x="5.5" y="0" width="5.5" height="50" fill="#111827"/>
+            </pattern>
+          </defs>
+        </svg>
 
         <!-- ردیف ۱: کلاس 1 (4 برچسب نارنجی از چپ به راست) -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- EXPLOSIVE 1 -->
+            <!-- 1. EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#f97316" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="30" r="6" fill="#111"/>
-              <path d="M50 30 L36 20 M50 30 L64 20 M50 30 L34 33 M50 30 L66 33 M50 30 L42 15 M50 30 L58 15" stroke="#111" stroke-width="2"/>
-              <text x="50" y="54" font-size="8.2" font-weight="bold" fill="#111" text-anchor="middle">EXPLOSIVE</text>
-              <text x="45" y="64" font-size="6.5" font-weight="bold" fill="#111" text-anchor="middle">*</text>
-              <text x="55" y="64" font-size="6.5" font-weight="bold" fill="#111" text-anchor="middle">*</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">1</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <!-- گرافیک انفجار -->
+              <circle cx="50" cy="31" r="4.5" fill="#111827"/>
+              <path d="M50 31 L36 22 M50 31 L64 22 M50 31 L32 33 M50 31 L68 33 M50 31 L42 16 M50 31 L58 16 M43 26 L38 28 M57 26 L62 28" stroke="#111827" stroke-width="1.7"/>
+              <text x="50" y="55" font-size="8.2" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
+              <text x="44" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="56" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
 
-            <!-- 1.4 EXPLOSIVE 1 -->
+            <!-- 2. 1.4 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#f97316" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <text x="50" y="45" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">1.4</text>
-              <text x="50" y="57" font-size="7.5" font-weight="bold" fill="#111" text-anchor="middle">EXPLOSIVE</text>
-              <text x="50" y="66" font-size="6.5" font-weight="bold" fill="#111" text-anchor="middle">*</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">1</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <text x="50" y="44" font-size="19" font-weight="bold" fill="#111827" text-anchor="middle">1.4</text>
+              <text x="50" y="56" font-size="7.6" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
+              <text x="50" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
 
-            <!-- 1.5 EXPLOSIVE 1 -->
+            <!-- 3. 1.5 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#f97316" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <text x="50" y="45" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">1.5</text>
-              <text x="50" y="57" font-size="7.5" font-weight="bold" fill="#111" text-anchor="middle">EXPLOSIVE</text>
-              <text x="50" y="66" font-size="6.5" font-weight="bold" fill="#111" text-anchor="middle">*</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">1</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <text x="50" y="44" font-size="19" font-weight="bold" fill="#111827" text-anchor="middle">1.5</text>
+              <text x="50" y="56" font-size="7.6" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
+              <text x="50" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
 
-            <!-- 1.6 EXPLOSIVE 1 -->
+            <!-- 4. 1.6 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#f97316" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <text x="50" y="45" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">1.6</text>
-              <text x="50" y="57" font-size="7.5" font-weight="bold" fill="#111" text-anchor="middle">EXPLOSIVE</text>
-              <text x="50" y="66" font-size="6.5" font-weight="bold" fill="#111" text-anchor="middle">N</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">1</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <text x="50" y="44" font-size="19" font-weight="bold" fill="#111827" text-anchor="middle">1.6</text>
+              <text x="50" y="56" font-size="7.6" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
+              <text x="50" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">N</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۱</div>
         </div>
 
-        <!-- ردیف ۲: کلاس 2 (قرمز، سبز، سفید از چپ به راست) -->
+        <!-- ردیف ۲: کلاس 2 (قرمز، سبز، سفید) -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
             <!-- FLAMMABLE GAS 2 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#dc2626" stroke="#fff" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <path d="M50 18 C43 27 42 33 50 38 C58 33 57 27 50 18 Z" fill="#111"/>
-              <text x="50" y="50" font-size="7.2" font-weight="bold" fill="#111" text-anchor="middle">FLAMMABLE</text>
-              <text x="50" y="59" font-size="7.5" font-weight="bold" fill="#111" text-anchor="middle">GAS</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">2</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
+              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <text x="50" y="50" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
+              <text x="50" y="59" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
             </svg>
 
             <!-- NON-FLAMMABLE NON-TOXIC GAS 2 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#16a34a" stroke="#fff" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#16a34a" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <!-- کپسول گاز مورب -->
+              <g transform="translate(50,27) rotate(-25)">
+                <rect x="-13" y="-3.5" width="22" height="7" rx="3.5" fill="#111827"/>
+                <rect x="9" y="-1.5" width="4" height="3" fill="#111827"/>
               </g>
-              <rect x="40" y="25" width="20" height="7" rx="3" transform="rotate(-18 50 28)" fill="#111"/>
-              <text x="50" y="47" font-size="6.1" font-weight="bold" fill="#111" text-anchor="middle">NON-FLAMMABLE</text>
-              <text x="50" y="55" font-size="6.1" font-weight="bold" fill="#111" text-anchor="middle">NON-TOXIC</text>
-              <text x="50" y="63" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">GAS</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">2</text>
+              <text x="50" y="48" font-size="6.1" font-weight="bold" fill="#111827" text-anchor="middle">NON-FLAMMABLE</text>
+              <text x="50" y="56" font-size="6.1" font-weight="bold" fill="#111827" text-anchor="middle">NON-TOXIC</text>
+              <text x="50" y="64" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
             </svg>
 
             <!-- TOXIC GAS 2 -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="26" r="6" fill="none" stroke="#111" stroke-width="1.6"/>
-              <line x1="42" y1="36" x2="58" y2="32" stroke="#111" stroke-width="1.6"/>
-              <line x1="42" y1="32" x2="58" y2="36" stroke="#111" stroke-width="1.6"/>
-              <text x="50" y="50" font-size="8" font-weight="bold" fill="#111" text-anchor="middle">TOXIC</text>
-              <text x="50" y="59" font-size="8" font-weight="bold" fill="#111" text-anchor="middle">GAS</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">2</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="25" r="5.5" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <circle cx="48" cy="24" r="1" fill="#111827"/><circle cx="52" cy="24" r="1" fill="#111827"/>
+              <line x1="41" y1="36" x2="59" y2="32" stroke="#111827" stroke-width="1.6"/>
+              <line x1="41" y1="32" x2="59" y2="36" stroke="#111827" stroke-width="1.6"/>
+              <text x="50" y="51" font-size="8" font-weight="bold" fill="#111827" text-anchor="middle">TOXIC</text>
+              <text x="50" y="60" font-size="8" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۲</div>
@@ -660,220 +681,206 @@
         <div class="pdf-row">
           <div class="pdf-diamonds">
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#dc2626" stroke="#fff" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <path d="M50 18 C43 27 42 33 50 38 C58 33 57 27 50 18 Z" fill="#111"/>
-              <text x="50" y="50" font-size="7.2" font-weight="bold" fill="#111" text-anchor="middle">FLAMMABLE</text>
-              <text x="50" y="59" font-size="7.5" font-weight="bold" fill="#111" text-anchor="middle">LIQUID</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">3</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
+              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
+              <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">LIQUID</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">3</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۳</div>
         </div>
 
-        <!-- ردیف ۴: کلاس 4 (راه‌راه قرمز و سفید / سفید و قرمز / آبی از چپ به راست) -->
+        <!-- ردیف ۴: کلاس 4 (نوار عمودی قرمزوسفید / نیمه بالا سفید و پایین قرمز / آبی) -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- FLAMMABLE SOLID 4 -->
+            <!-- 4.1 FLAMMABLE SOLID (نوارهای عمودی قرمز و سفید، متن مستقیم بدون باکس سفید) -->
             <svg viewBox="0 0 100 100">
-              <defs>
-                <pattern id="p41" width="10" height="66" patternUnits="userSpaceOnUse">
-                  <rect x="0" y="0" width="5" height="66" fill="#dc2626"/>
-                  <rect x="5" y="0" width="5" height="66" fill="#ffffff"/>
-                </pattern>
-              </defs>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="url(#p41)" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <path d="M50 18 C44 26 43 32 50 37 C57 32 56 26 50 18 Z" fill="#111"/>
-              <rect x="27" y="42" width="46" height="18" fill="#fff" opacity="0.92"/>
-              <text x="50" y="50" font-size="6.8" font-weight="bold" fill="#111" text-anchor="middle">FLAMMABLE</text>
-              <text x="50" y="58" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">SOLID</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">4</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="url(#patVert41)" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
+              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
+              <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">SOLID</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
             </svg>
 
-            <!-- SPONTANEOUSLY COMBUSTIBLE 4 -->
+            <!-- 4.2 SPONTANEOUSLY COMBUSTIBLE (تقسیم افقی: بالا سفید / پایین قرمز) -->
             <svg viewBox="0 0 100 100">
-              <clipPath id="c42"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c42)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff"/>
-                <polygon points="-33,33 33,-33 33,33" fill="#dc2626"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="50" fill="#ffffff"/>
+                <rect x="0" y="50" width="100" height="50" fill="#dc2626"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <path d="M50 18 C44 26 43 32 50 37 C57 32 56 26 50 18 Z" fill="#111"/>
-              <text x="50" y="50" font-size="5.5" font-weight="bold" fill="#111" text-anchor="middle">SPONTANEOUSLY</text>
-              <text x="50" y="58" font-size="6" font-weight="bold" fill="#111" text-anchor="middle">COMBUSTIBLE</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">4</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
+              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <text x="50" y="58" font-size="5.5" font-weight="bold" fill="#111827" text-anchor="middle">SPONTANEOUSLY</text>
+              <text x="50" y="65" font-size="5.8" font-weight="bold" fill="#111827" text-anchor="middle">COMBUSTIBLE</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
             </svg>
 
-            <!-- DANGEROUS WHEN WET 4 -->
+            <!-- 4.3 DANGEROUS WHEN WET -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#2563eb" stroke="#fff" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <path d="M50 18 C44 26 43 32 50 37 C57 32 56 26 50 18 Z" fill="#111"/>
-              <text x="50" y="50" font-size="6.8" font-weight="bold" fill="#111" text-anchor="middle">DANGEROUS</text>
-              <text x="50" y="58" font-size="6.8" font-weight="bold" fill="#111" text-anchor="middle">WHEN WET</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">4</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#2563eb" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
+              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <text x="50" y="51" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">DANGEROUS</text>
+              <text x="50" y="60" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">WHEN WET</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۴</div>
         </div>
 
-        <!-- ردیف ۵: کلاس 5 (OXIDIZING AGENT 5.1 / ORGANIC PEROXIDE 5.2 از چپ به راست) -->
+        <!-- ردیف ۵: کلاس 5 (5.1 تمام زرد / 5.2 تقسیم افقی: بالا قرمز و پایین زرد) -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- OXIDIZING AGENT 5.1 -->
+            <!-- 5.1 OXIDIZING AGENT -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#facc15" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="31" r="6.5" fill="none" stroke="#111" stroke-width="2"/>
-              <path d="M50 17 C46 22 46 25 50 25 C54 25 54 22 50 17 Z" fill="#111"/>
-              <text x="50" y="50" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">OXIDIZING</text>
-              <text x="50" y="58" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">AGENT</text>
-              <text x="50" y="81" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">5.1</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#facc15" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="32" r="6" fill="none" stroke="#111827" stroke-width="2"/>
+              <path d="M50 16 C46 22 46 26 50 26 C54 26 54 22 50 16 Z" fill="#111827"/>
+              <path d="M44 20 C41 25 42 27 45 27 M56 20 C59 25 58 27 55 27" stroke="#111827" stroke-width="1.5" fill="none"/>
+              <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">OXIDIZING</text>
+              <text x="50" y="59" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">AGENT</text>
+              <text x="50" y="82" font-size="11.5" font-weight="bold" fill="#111827" text-anchor="middle">5.1</text>
             </svg>
 
-            <!-- ORGANIC PEROXIDE 5.2 -->
+            <!-- 5.2 ORGANIC PEROXIDE (تقسیم افقی: بالا قرمز / پایین زرد) -->
             <svg viewBox="0 0 100 100">
-              <clipPath id="c52"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c52)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#dc2626"/>
-                <polygon points="-33,33 33,-33 33,33" fill="#facc15"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="50" fill="#dc2626"/>
+                <rect x="0" y="50" width="100" height="50" fill="#facc15"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <path d="M50 18 C44 26 43 32 50 37 C57 32 56 26 50 18 Z" fill="#111"/>
-              <text x="50" y="50" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">ORGANIC</text>
-              <text x="50" y="58" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">PEROXIDE</text>
-              <text x="50" y="81" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">5.2</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
+              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <text x="50" y="58" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">ORGANIC</text>
+              <text x="50" y="66" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">PEROXIDE</text>
+              <text x="50" y="82" font-size="11.5" font-weight="bold" fill="#111827" text-anchor="middle">5.2</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۵</div>
         </div>
 
-        <!-- ردیف ۶: کلاس 6 (TOXIC 6 / INFECTIOUS SUBSTANCE 6 از چپ به راست) -->
+        <!-- ردیف ۶: کلاس 6 (TOXIC 6 / INFECTIOUS SUBSTANCE 6) -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- TOXIC 6 -->
+            <!-- 6.1 TOXIC -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="26" r="6" fill="none" stroke="#111" stroke-width="1.6"/>
-              <line x1="42" y1="36" x2="58" y2="32" stroke="#111" stroke-width="1.6"/>
-              <line x1="42" y1="32" x2="58" y2="36" stroke="#111" stroke-width="1.6"/>
-              <text x="50" y="54" font-size="8.5" font-weight="bold" fill="#111" text-anchor="middle">TOXIC</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">6</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="25" r="5.5" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <circle cx="48" cy="24" r="1" fill="#111827"/><circle cx="52" cy="24" r="1" fill="#111827"/>
+              <line x1="41" y1="36" x2="59" y2="32" stroke="#111827" stroke-width="1.6"/>
+              <line x1="41" y1="32" x2="59" y2="36" stroke="#111827" stroke-width="1.6"/>
+              <text x="50" y="55" font-size="8.5" font-weight="bold" fill="#111827" text-anchor="middle">TOXIC</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">6</text>
             </svg>
 
-            <!-- INFECTIOUS SUBSTANCE 6 -->
+            <!-- 6.2 INFECTIOUS SUBSTANCE -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="25" r="4.5" fill="none" stroke="#111" stroke-width="1.6"/>
-              <circle cx="45" cy="32" r="4.5" fill="none" stroke="#111" stroke-width="1.6"/>
-              <circle cx="55" cy="32" r="4.5" fill="none" stroke="#111" stroke-width="1.6"/>
-              <text x="50" y="50" font-size="6.8" font-weight="bold" fill="#111" text-anchor="middle">INFECTIOUS</text>
-              <text x="50" y="58" font-size="6.8" font-weight="bold" fill="#111" text-anchor="middle">SUBSTANCE</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">6</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="23" r="4.5" fill="none" stroke="#111827" stroke-width="1.6"/>
+              <circle cx="45" cy="31" r="4.5" fill="none" stroke="#111827" stroke-width="1.6"/>
+              <circle cx="55" cy="31" r="4.5" fill="none" stroke="#111827" stroke-width="1.6"/>
+              <circle cx="50" cy="28" r="2.2" fill="none" stroke="#111827" stroke-width="1.2"/>
+              <text x="50" y="51" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">INFECTIOUS</text>
+              <text x="50" y="59" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">SUBSTANCE</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">6</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۶</div>
         </div>
 
-        <!-- ردیف ۷: کلاس 7 (RADIOACTIVE I / II / III / RADIOACTIVE از چپ به راست) -->
+        <!-- ردیف ۷: کلاس 7 (4 برچسب دقیق RADIOACTIVE I / II / III / RADIOACTIVE با تقسیم افقی) -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- RADIOACTIVE I -->
+            <!-- RADIOACTIVE I (تمام سفید با 1 خط قرمز و جدول CONTENTS/ACTIVITY) -->
             <svg viewBox="0 0 100 100">
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="29" r="2.8" fill="#111"/>
-              <path d="M50 29 L43 21 A10 10 0 0 1 57 21 Z" fill="#111"/>
-              <path d="M50 29 L40 33 A10 10 0 0 0 46 39 Z" fill="#111"/>
-              <path d="M50 29 L60 33 A10 10 0 0 1 54 39 Z" fill="#111"/>
-              <text x="48" y="53" font-size="6.6" font-weight="bold" fill="#111" text-anchor="middle">RADIOACTIVE</text>
-              <rect x="72" y="45" width="3" height="10" fill="#dc2626"/>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">7</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="27" r="2.8" fill="#111827"/>
+              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
+              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
+              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+              <text x="47" y="50" font-size="6.5" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
+              <rect x="74" y="43" width="2.6" height="8" fill="#dc2626"/>
+              <!-- خطوط ریز CONTENTS / ACTIVITY -->
+              <line x1="25" y1="54" x2="75" y2="54" stroke="#111827" stroke-width="0.7"/>
+              <text x="27" y="58" font-size="3.6" fill="#111827">CONTENTS</text>
+              <line x1="29" y1="60" x2="71" y2="60" stroke="#111827" stroke-width="0.7"/>
+              <text x="31" y="64" font-size="3.6" fill="#111827">ACTIVITY</text>
+              <line x1="34" y1="66" x2="66" y2="66" stroke="#111827" stroke-width="0.7"/>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
 
-            <!-- RADIOACTIVE II -->
+            <!-- RADIOACTIVE II (تقسیم افقی: بالا زرد / پایین سفید با 2 خط قرمز و کادر TRANSPORT INDEX) -->
             <svg viewBox="0 0 100 100">
-              <clipPath id="c72"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c72)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#facc15"/>
-                <polygon points="-33,33 33,-33 33,33" fill="#ffffff"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="44" fill="#facc15"/>
+                <rect x="0" y="44" width="100" height="56" fill="#ffffff"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="29" r="2.8" fill="#111"/>
-              <path d="M50 29 L43 21 A10 10 0 0 1 57 21 Z" fill="#111"/>
-              <path d="M50 29 L40 33 A10 10 0 0 0 46 39 Z" fill="#111"/>
-              <path d="M50 29 L60 33 A10 10 0 0 1 54 39 Z" fill="#111"/>
-              <text x="47" y="53" font-size="6.4" font-weight="bold" fill="#111" text-anchor="middle">RADIOACTIVE</text>
-              <rect x="70" y="45" width="2.5" height="10" fill="#dc2626"/>
-              <rect x="74" y="45" width="2.5" height="10" fill="#dc2626"/>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">7</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="27" r="2.8" fill="#111827"/>
+              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
+              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
+              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+              <text x="46" y="51" font-size="6.3" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
+              <rect x="72" y="44" width="2.2" height="8" fill="#dc2626"/>
+              <rect x="76" y="44" width="2.2" height="8" fill="#dc2626"/>
+              <text x="27" y="57" font-size="3.5" fill="#111827">CONTENTS</text>
+              <line x1="28" y1="59" x2="72" y2="59" stroke="#111827" stroke-width="0.6"/>
+              <text x="30" y="63" font-size="3.5" fill="#111827">ACTIVITY</text>
+              <rect x="37" y="65" width="26" height="6" fill="none" stroke="#111827" stroke-width="0.7"/>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
 
-            <!-- RADIOACTIVE III -->
+            <!-- RADIOACTIVE III (تقسیم افقی: بالا زرد / پایین سفید با 3 خط قرمز) -->
             <svg viewBox="0 0 100 100">
-              <clipPath id="c73"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c73)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#facc15"/>
-                <polygon points="-33,33 33,-33 33,33" fill="#ffffff"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="44" fill="#facc15"/>
+                <rect x="0" y="44" width="100" height="56" fill="#ffffff"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="29" r="2.8" fill="#111"/>
-              <path d="M50 29 L43 21 A10 10 0 0 1 57 21 Z" fill="#111"/>
-              <path d="M50 29 L40 33 A10 10 0 0 0 46 39 Z" fill="#111"/>
-              <path d="M50 29 L60 33 A10 10 0 0 1 54 39 Z" fill="#111"/>
-              <text x="46" y="53" font-size="6.2" font-weight="bold" fill="#111" text-anchor="middle">RADIOACTIVE</text>
-              <rect x="69" y="45" width="2.2" height="10" fill="#dc2626"/>
-              <rect x="72.5" y="45" width="2.2" height="10" fill="#dc2626"/>
-              <rect x="76" y="45" width="2.2" height="10" fill="#dc2626"/>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">7</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="27" r="2.8" fill="#111827"/>
+              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
+              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
+              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+              <text x="45" y="51" font-size="6.1" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
+              <rect x="70.5" y="44" width="2" height="8" fill="#dc2626"/>
+              <rect x="74" y="44" width="2" height="8" fill="#dc2626"/>
+              <rect x="77.5" y="44" width="2" height="8" fill="#dc2626"/>
+              <text x="27" y="57" font-size="3.5" fill="#111827">CONTENTS</text>
+              <line x1="28" y1="59" x2="72" y2="59" stroke="#111827" stroke-width="0.6"/>
+              <text x="30" y="63" font-size="3.5" fill="#111827">ACTIVITY</text>
+              <rect x="37" y="65" width="26" height="6" fill="none" stroke="#111827" stroke-width="0.7"/>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
 
-            <!-- RADIOACTIVE 7 -->
+            <!-- RADIOACTIVE 7 (پلاک بزرگ واگن بدون خطوط ریز) -->
             <svg viewBox="0 0 100 100">
-              <clipPath id="c74"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c74)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#facc15"/>
-                <polygon points="-33,33 33,-33 33,33" fill="#ffffff"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="48" fill="#facc15"/>
+                <rect x="0" y="48" width="100" height="52" fill="#ffffff"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <circle cx="50" cy="29" r="2.8" fill="#111"/>
-              <path d="M50 29 L43 21 A10 10 0 0 1 57 21 Z" fill="#111"/>
-              <path d="M50 29 L40 33 A10 10 0 0 0 46 39 Z" fill="#111"/>
-              <path d="M50 29 L60 33 A10 10 0 0 1 54 39 Z" fill="#111"/>
-              <text x="50" y="54" font-size="7" font-weight="bold" fill="#111" text-anchor="middle">RADIOACTIVE</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">7</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <circle cx="50" cy="28" r="3" fill="#111827"/>
+              <path d="M50 28 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
+              <path d="M50 28 L39 33 A11 11 0 0 0 46 39 Z" fill="#111827"/>
+              <path d="M50 28 L61 33 A11 11 0 0 1 54 39 Z" fill="#111827"/>
+              <text x="50" y="57" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۷</div>
@@ -882,48 +889,42 @@
         <!-- ردیف ۸: کلاس 8 (CORROSIVE 8) و کلاس 9 (MISCELLANEOUS DANGEROUS GOODS 9) -->
         <div class="pdf-row">
           <div class="pdf-diamonds" style="gap: 18px;">
-            <!-- CORROSIVE 8 -->
+            <!-- CORROSIVE 8 (تقسیم افقی دقیق: بالا سفید با 2 لوله آزمایش، نوار سفید باریک روی مثلث مشکی با متن CORROSIVE) -->
             <svg viewBox="0 0 100 100">
-              <clipPath id="c8"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c8)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff"/>
-                <polygon points="-33,33 33,-33 33,33" fill="#111827"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="50" fill="#ffffff"/>
+                <rect x="0" y="50" width="100" height="50" fill="#111827"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <rect x="36" y="21" width="11" height="4" rx="1.5" transform="rotate(-28 41 23)" fill="#111"/>
-              <circle cx="36" cy="29" r="1.3" fill="#111"/>
-              <rect x="30" y="34" width="13" height="3.5" fill="#111"/>
-              <rect x="53" y="21" width="11" height="4" rx="1.5" transform="rotate(28 58 23)" fill="#111"/>
-              <circle cx="64" cy="29" r="1.3" fill="#111"/>
-              <path d="M55 36 L67 36 L69 39 L55 39 Z" fill="#111"/>
-              <text x="50" y="55" font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">CORROSIVE</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <!-- لوله آزمایش چپ و قطره اسید روی فلز -->
+              <rect x="33" y="21" width="13" height="4.5" rx="2" transform="rotate(-30 39 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
+              <path d="M32 30 L31 33 L33 33 Z" fill="#111827"/>
+              <rect x="25" y="37" width="16" height="4" fill="#111827"/>
+              <!-- لوله آزمایش راست و قطره اسید روی دست -->
+              <rect x="54" y="21" width="13" height="4.5" rx="2" transform="rotate(30 61 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
+              <path d="M68 30 L67 33 L69 33 Z" fill="#111827"/>
+              <path d="M56 38 L70 38 L73 41 L56 41 Z" fill="none" stroke="#111827" stroke-width="1.3"/>
+              <!-- نوار سفید افقی نوشته CORROSIVE مطابق صفحه 7 PDF -->
+              <rect x="16" y="48" width="68" height="10" fill="#ffffff"/>
+              <text x="50" y="55.5" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">CORROSIVE</text>
+              <text x="50" y="84" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
             </svg>
 
-            <!-- MISCELLANEOUS DANGEROUS GOODS 9 -->
+            <!-- MISCELLANEOUS DANGEROUS GOODS 9 (تقسیم افقی دقیق: بالا نوار عمودی سیاه و سفید / پایین سفید) -->
             <svg viewBox="0 0 100 100">
-              <defs>
-                <pattern id="p9" width="8" height="50" patternUnits="userSpaceOnUse">
-                  <rect x="0" y="0" width="4" height="50" fill="#111827"/>
-                  <rect x="4" y="0" width="4" height="50" fill="#ffffff"/>
-                </pattern>
-              </defs>
-              <clipPath id="c9"><rect x="-33" y="-33" width="66" height="66"/></clipPath>
-              <g transform="translate(50,50) rotate(45)" clip-path="url(#c9)">
-                <rect x="-33" y="-33" width="66" height="66" fill="#ffffff"/>
-                <polygon points="-33,-33 33,-33 -33,33" fill="url(#p9)"/>
+              <g clip-path="url(#diaClip100)">
+                <rect x="0" y="0" width="100" height="50" fill="url(#patVert9)"/>
+                <rect x="0" y="50" width="100" height="50" fill="#ffffff"/>
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#111827" stroke-width="1"/>
               </g>
-              <g transform="translate(50,50) rotate(45)">
-                <rect x="-33" y="-33" width="66" height="66" fill="none" stroke="#111" stroke-width="2"/>
-                <rect x="-29" y="-29" width="58" height="58" fill="none" stroke="#111" stroke-width="1.2"/>
-              </g>
-              <rect x="26" y="45" width="48" height="20" fill="#fff" opacity="0.92"/>
-              <text x="50" y="52" font-size="5.4" font-weight="bold" fill="#111" text-anchor="middle">MISCELLANEOUS</text>
-              <text x="50" y="59" font-size="5.4" font-weight="bold" fill="#111" text-anchor="middle">DANGEROUS GOODS</text>
-              <text x="50" y="82" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">9</text>
+              <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
+              <rect x="19" y="47" width="62" height="19" fill="#ffffff"/>
+              <text x="50" y="54" font-size="5.6" font-weight="bold" fill="#111827" text-anchor="middle">MISCELLANEOUS</text>
+              <text x="50" y="61" font-size="5.6" font-weight="bold" fill="#111827" text-anchor="middle">DANGEROUS</text>
+              <text x="50" y="68" font-size="5.6" font-weight="bold" fill="#111827" text-anchor="middle">GOODS</text>
+              <text x="50" y="85" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">9</text>
             </svg>
           </div>
           <div class="pdf-dual-labels">
@@ -1146,11 +1147,11 @@
     const hazardClasses = {
       1: {
         wagon: 'box',
-        topFill: '#f97316',
-        botFill: '#f97316',
-        stripe: '#f97316',
+        topFill: '#f59e0b',
+        botFill: '#f59e0b',
+        stripe: '#f59e0b',
         sym: 'sym1',
-        txtBg: false,
+        whiteBand: false,
         t1: 'EXPLOSIVE',
         t1Size: '7.2',
         t2: '1.1',
@@ -1166,7 +1167,7 @@
         botFill: '#dc2626',
         stripe: '#dc2626',
         sym: 'symFlame',
-        txtBg: false,
+        whiteBand: false,
         t1: 'FLAMMABLE',
         t1Size: '6.6',
         t2: 'GAS',
@@ -1182,7 +1183,7 @@
         botFill: '#dc2626',
         stripe: '#dc2626',
         sym: 'symFlame',
-        txtBg: false,
+        whiteBand: false,
         t1: 'FLAMMABLE',
         t1Size: '6.6',
         t2: 'LIQUID',
@@ -1198,9 +1199,9 @@
         botFill: 'url(#wPat41)',
         stripe: '#dc2626',
         sym: 'symFlame',
-        txtBg: true,
+        whiteBand: false,
         t1: 'FLAMMABLE',
-        t1Size: '6.4',
+        t1Size: '6.6',
         t2: 'SOLID',
         num: '4',
         numColor: '#111827',
@@ -1214,7 +1215,7 @@
         botFill: '#facc15',
         stripe: '#facc15',
         sym: 'symOxy',
-        txtBg: false,
+        whiteBand: false,
         t1: 'OXIDIZING',
         t1Size: '6.8',
         t2: 'AGENT',
@@ -1230,7 +1231,7 @@
         botFill: '#ffffff',
         stripe: '#e5e7eb',
         sym: 'symToxic',
-        txtBg: false,
+        whiteBand: false,
         t1: 'TOXIC',
         t1Size: '8.2',
         t2: '',
@@ -1246,10 +1247,10 @@
         botFill: '#ffffff',
         stripe: '#facc15',
         sym: 'symRad',
-        txtBg: false,
+        whiteBand: false,
         t1: 'RADIOACTIVE',
-        t1Size: '6.4',
-        t2: 'III',
+        t1Size: '6.5',
+        t2: '',
         num: '7',
         numColor: '#111827',
         kemler: '70',
@@ -1262,10 +1263,10 @@
         botFill: '#111827',
         stripe: '#9ca3af',
         sym: 'symCorr',
-        txtBg: false,
-        t1: 'CORROSIVE',
-        t1Size: '7.2',
-        t2: '',
+        whiteBand: true,
+        t1: '',
+        t1Size: '7',
+        t2: 'CORROSIVE',
         num: '8',
         numColor: '#ffffff',
         kemler: '80',
@@ -1278,10 +1279,10 @@
         botFill: '#ffffff',
         stripe: '#e5e7eb',
         sym: 'none',
-        txtBg: true,
-        t1: 'MISCELLANEOUS',
-        t1Size: '5.1',
-        t2: 'DANGEROUS',
+        whiteBand: true,
+        t1: '',
+        t1Size: '5.5',
+        t2: 'MISCELLANEOUS',
         num: '9',
         numColor: '#111827',
         kemler: '90',
@@ -1307,15 +1308,14 @@
         document.getElementById(id).style.display = (id === d.sym) ? 'block' : 'none';
       });
 
-      document.getElementById('wTxtBg').setAttribute('opacity', d.txtBg ? '0.92' : '0');
+      document.getElementById('wWhiteBand').style.display = d.whiteBand ? 'block' : 'none';
       const t1El = document.getElementById('wDiaText1');
       t1El.textContent = d.t1;
       t1El.setAttribute('font-size', d.t1Size);
-      t1El.setAttribute('fill', cls === 8 ? '#ffffff' : '#111827');
 
       const t2El = document.getElementById('wDiaText2');
       t2El.textContent = d.t2;
-      t2El.setAttribute('fill', cls === 8 ? '#ffffff' : '#111827');
+      t2El.setAttribute('font-size', cls === 9 ? '5.4' : '6.8');
 
       const numEl = document.getElementById('wDiaNum');
       numEl.textContent = d.num;
