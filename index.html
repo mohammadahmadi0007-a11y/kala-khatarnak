@@ -241,23 +241,29 @@
       border-bottom: none;
     }
     .pdf-diamonds {
+      width: 100%;
       display: flex;
       flex-direction: row;
       direction: ltr;
       justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
+      flex-wrap: nowrap;
+      gap: 3px;
     }
     .pdf-diamonds svg {
-      width: 82px;
-      height: 82px;
+      width: 86px;
+      height: 86px;
       display: block;
+    }
+    .pdf-diamonds.four-up svg {
+      width: 24%;
+      max-width: 96px;
+      height: auto;
     }
     @media (min-width: 440px) {
       .pdf-diamonds svg {
-        width: 96px;
-        height: 96px;
+        width: 102px;
+        height: 102px;
       }
     }
     .pdf-row-label {
@@ -271,6 +277,7 @@
     .pdf-dual-labels {
       width: 100%;
       display: flex;
+      direction: ltr;
       justify-content: space-around;
       margin-top: 2px;
       font-size: 0.8rem;
@@ -398,17 +405,15 @@
               <rect x="48" y="34" width="304" height="106" rx="48"/>
             </clipPath>
             <clipPath id="wDiaClip">
-              <polygon points="0,-44 44,0 0,44 -44,0"/>
+              <polygon points="0,-45 45,0 0,45 -45,0"/>
             </clipPath>
-            <!-- خطوط عمودی واقعی قرمز و سفید برای کلاس 4.1 -->
-            <pattern id="wPat41" width="12" height="88" patternUnits="userSpaceOnUse" x="-44" y="-44">
-              <rect x="0" y="0" width="6" height="88" fill="#ffffff"/>
-              <rect x="6" y="0" width="6" height="88" fill="#dc2626"/>
+            <pattern id="wPat41" width="12" height="90" patternUnits="userSpaceOnUse" x="-45" y="-45">
+              <rect x="0" y="0" width="6" height="90" fill="#ffffff"/>
+              <rect x="6" y="0" width="6" height="90" fill="#dc2626"/>
             </pattern>
-            <!-- خطوط عمودی واقعی سیاه و سفید برای نیمه بالای کلاس 9 -->
-            <pattern id="wPat9" width="12" height="44" patternUnits="userSpaceOnUse" x="-44" y="-44">
-              <rect x="0" y="0" width="6" height="44" fill="#ffffff"/>
-              <rect x="6" y="0" width="6" height="44" fill="#111827"/>
+            <pattern id="wPat9" width="11" height="45" patternUnits="userSpaceOnUse" x="-45" y="-45">
+              <rect x="0" y="0" width="5.5" height="45" fill="#ffffff"/>
+              <rect x="5.5" y="0" width="5.5" height="45" fill="#111827"/>
             </pattern>
           </defs>
 
@@ -463,61 +468,77 @@
             <text id="svgUn" x="46" y="57" fill="#111827" font-size="19" font-weight="bold" text-anchor="middle" font-family="monospace">1203</text>
           </g>
 
-          <!-- لوزی برچسب خطر دقیق با تقسیم افقی روی بدنه واگن -->
+          <!-- لوزی برچسب خطر پرجزئیات روی بدنه واگن -->
           <g class="diamond-anim">
             <g transform="translate(268, 87)">
               <g clip-path="url(#wDiaClip)">
-                <!-- مثلث بالا (y: -44 تا 0) -->
-                <rect id="wDiaTop" x="-44" y="-44" width="88" height="44" fill="#dc2626"/>
-                <!-- مثلث پایین (y: 0 تا 44) -->
-                <rect id="wDiaBot" x="-44" y="0" width="88" height="44" fill="#dc2626"/>
-                <line id="wHorizLine" x1="-44" y1="0" x2="44" y2="0" stroke="none" stroke-width="1"/>
+                <rect id="wDiaTop" x="-45" y="-45" width="90" height="45" fill="#dc2626"/>
+                <rect id="wDiaBot" x="-45" y="0" width="90" height="45" fill="#dc2626"/>
               </g>
-              <!-- حاشیه سفید و مشکی استاندارد -->
-              <polygon points="0,-44 44,0 0,44 -44,0" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-              <polygon points="0,-39 39,0 0,39 -39,0" fill="none" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="0,-45 45,0 0,45 -45,0" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+              <polygon points="0,-40 40,0 0,40 -40,0" fill="none" stroke="#111827" stroke-width="1.3"/>
 
-              <!-- نمادهای دقیق هر کلاس -->
+              <!-- 1. انفجار پرجزئیات (کلاس 1) -->
               <g id="sym1" style="display:none;">
-                <circle cx="0" cy="-21" r="5" fill="#111827"/>
-                <path d="M0 -21 L-12 -30 M0 -21 L12 -30 M0 -21 L-14 -18 M0 -21 L14 -18 M0 -21 L-6 -34 M0 -21 L6 -34" stroke="#111827" stroke-width="1.8"/>
+                <circle cx="0" cy="-19" r="3.8" fill="#111827"/>
+                <path d="M0 -19 L-12 -29 M0 -19 L12 -29 M0 -19 L-15 -18 M0 -19 L15 -18 M0 -19 L-6 -33 M0 -19 L6 -33 M-4 -25 L-9 -31 M4 -25 L9 -31" stroke="#111827" stroke-width="1.6"/>
+                <polygon points="-13,-24 -10,-26 -11,-22" fill="#111827"/>
+                <polygon points="13,-24 10,-26 11,-22" fill="#111827"/>
+                <polygon points="0,-35 -2,-31 2,-31" fill="#111827"/>
               </g>
+
+              <!-- 2. شعله چندشاخه استاندارد (کلاس 2، 3، 4) -->
               <g id="symFlame">
-                <path d="M0 -33 C-6 -24 -7 -17 0 -11 C7 -17 6 -24 0 -33 Z" fill="#111827"/>
-                <path d="M-5 -25 C-9 -19 -8 -14 -2 -11 M5 -25 C9 -19 8 -14 2 -11" stroke="#111827" stroke-width="1.6" fill="none"/>
+                <path d="M0 -34 C-3 -27 -8 -23 -7 -16 C-6 -12 -3 -10 0 -10 C3 -10 6 -12 7 -16 C8 -23 3 -27 0 -34 Z" fill="#111827"/>
+                <path d="M-6 -26 C-11 -21 -11 -14 -4 -10 C-7 -15 -6 -20 -6 -26 Z" fill="#111827"/>
+                <path d="M6 -26 C11 -21 11 -14 4 -10 C7 -15 6 -20 6 -26 Z" fill="#111827"/>
+                <line x1="-9" y1="-9.5" x2="9" y2="-9.5" stroke="#111827" stroke-width="1.5"/>
               </g>
+
+              <!-- 3. حلقه شعله‌ور اکسیدکننده (کلاس 5) -->
               <g id="symOxy" style="display:none;">
-                <circle cx="0" cy="-17" r="6" fill="none" stroke="#111827" stroke-width="2"/>
-                <path d="M0 -32 C-4 -26 -4 -23 0 -23 C4 -23 4 -26 0 -32 Z" fill="#111827"/>
-                <path d="M-5 -28 C-8 -23 -7 -21 -4 -21 M5 -28 C8 -23 7 -21 4 -21" stroke="#111827" stroke-width="1.5" fill="none"/>
+                <circle cx="0" cy="-16" r="5.8" fill="none" stroke="#111827" stroke-width="2"/>
+                <path d="M0 -33 C-3 -27 -6 -24 -4 -21 C-2 -20 2 -20 4 -21 C6 -24 3 -27 0 -33 Z" fill="#111827"/>
+                <path d="M-5 -28 C-9 -24 -8 -20 -4 -19 M5 -28 C9 -24 8 -20 4 -19" stroke="#111827" stroke-width="1.5" fill="none"/>
+                <line x1="-8" y1="-9.5" x2="8" y2="-9.5" stroke="#111827" stroke-width="1.4"/>
               </g>
+
+              <!-- 4. جمجمه و استخوان‌های متقاطع پرجزئیات (کلاس 6) -->
               <g id="symToxic" style="display:none;">
-                <circle cx="0" cy="-23" r="5.5" fill="none" stroke="#111827" stroke-width="1.6"/>
-                <circle cx="-2" cy="-24" r="1" fill="#111827"/><circle cx="2" cy="-24" r="1" fill="#111827"/>
-                <line x1="-9" y1="-12" x2="9" y2="-16" stroke="#111827" stroke-width="1.6"/>
-                <line x1="-9" y1="-16" x2="9" y2="-12" stroke="#111827" stroke-width="1.6"/>
+                <path d="M-4.5 -24 C-4.5 -28 4.5 -28 4.5 -24 C4.5 -21.5 3.2 -20 2.5 -19 L2.5 -17.5 L-2.5 -17.5 L-2.5 -19 C-3.2 -20 -4.5 -21.5 -4.5 -24 Z" fill="#ffffff" stroke="#111827" stroke-width="1.3"/>
+                <circle cx="-1.8" cy="-24" r="1.1" fill="#111827"/>
+                <circle cx="1.8" cy="-24" r="1.1" fill="#111827"/>
+                <line x1="-1" y1="-19" x2="-1" y2="-17.5" stroke="#111827" stroke-width="0.9"/>
+                <line x1="1" y1="-19" x2="1" y2="-17.5" stroke="#111827" stroke-width="0.9"/>
+                <line x1="-10" y1="-11" x2="10" y2="-16" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>
+                <line x1="-10" y1="-16" x2="10" y2="-11" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>
               </g>
+
+              <!-- 5. سه‌پر پرتوزایی (کلاس 7) -->
               <g id="symRad" style="display:none;">
                 <circle cx="0" cy="-21" r="2.6" fill="#111827"/>
                 <path d="M0 -21 L-7 -30 A10 10 0 0 1 7 -30 Z" fill="#111827"/>
                 <path d="M0 -21 L-10 -16 A10 10 0 0 0 -4 -10 Z" fill="#111827"/>
                 <path d="M0 -21 L10 -16 A10 10 0 0 1 4 -10 Z" fill="#111827"/>
               </g>
+
+              <!-- 6. دو لوله آزمایش، پاشش قطرات، فلز و دست با انگشتان مجزا (کلاس 8) -->
               <g id="symCorr" style="display:none;">
-                <rect x="-15" y="-26" width="11" height="3.8" rx="1.5" transform="rotate(-28 -9 -24)" fill="#111827"/>
-                <circle cx="-14" cy="-17" r="1.2" fill="#111827"/>
-                <rect x="-19" y="-12" width="12" height="3" fill="#111827"/>
-                <rect x="4" y="-26" width="11" height="3.8" rx="1.5" transform="rotate(28 9 -24)" fill="#111827"/>
-                <circle cx="14" cy="-17" r="1.2" fill="#111827"/>
-                <path d="M5 -10 L17 -10 L19 -7 L5 -7 Z" fill="#111827"/>
+                <rect x="-15" y="-26" width="11" height="3.8" rx="1.8" transform="rotate(-28 -9 -24)" fill="none" stroke="#111827" stroke-width="1.2"/>
+                <path d="M-15 -19 L-16 -16 L-14 -16 Z" fill="#111827"/>
+                <path d="M-19 -13 L-17 -16 M-11 -13 L-13 -16" stroke="#111827" stroke-width="1"/>
+                <rect x="-21" y="-11" width="13" height="3.2" fill="#111827"/>
+
+                <rect x="4" y="-26" width="11" height="3.8" rx="1.8" transform="rotate(28 9 -24)" fill="none" stroke="#111827" stroke-width="1.2"/>
+                <path d="M15 -19 L14 -16 L16 -16 Z" fill="#111827"/>
+                <path d="M4 -11 L15 -11 C17 -11 18 -10 18 -9.5 L12 -9.5 L18 -9.5 C19 -9.5 19 -8.3 18 -8.3 L12 -8.3 L17 -8.3 C18 -8.3 18 -7.1 17 -7.1 L6 -7.1 C4 -7.1 3 -8.5 4 -11 Z" fill="none" stroke="#111827" stroke-width="1.1"/>
               </g>
 
-              <!-- نوار سفید متن کلاس 8 و 9 -->
-              <rect id="wWhiteBand" x="-30" y="-1" width="60" height="9" fill="#ffffff" style="display:none;"/>
+              <rect id="wWhiteBand" x="-31" y="-1" width="62" height="10" fill="#ffffff" style="display:none;"/>
 
               <text id="wDiaText1" x="0" y="0" fill="#111827" font-size="6.8" font-weight="bold" text-anchor="middle">FLAMMABLE</text>
               <text id="wDiaText2" x="0" y="8.5" fill="#111827" font-size="7" font-weight="bold" text-anchor="middle">LIQUID</text>
-              <text id="wDiaNum" x="0" y="31" fill="#111827" font-size="11.5" font-weight="bold" text-anchor="middle">3</text>
+              <text id="wDiaNum" x="0" y="32" fill="#111827" font-size="11.5" font-weight="bold" text-anchor="middle">3</text>
             </g>
           </g>
         </svg>
@@ -539,7 +560,6 @@
         </div>
       </div>
 
-      <!-- مفسر کد خطر دو رقمی / سه رقمی مطابق صفحه 4 PDF -->
       <div class="ctrl-group" style="margin-top: 10px;">
         <label>رمزگشایی سریع عدد بالای پلاک نارنجی (کد خطر RID):</label>
         <select id="kemlerSelect" onchange="decodeKemler()">
@@ -560,9 +580,9 @@
       </div>
     </div>
 
-    <!-- بخش ۲: آرایش، ترتیب و رسم میلی‌متری تمام برچسب‌های صفحات ۶ و ۷ PDF -->
+    <!-- بخش ۲: رسم برداری پرجزئیات تمام برچسب‌های صفحات ۶ و ۷ PDF -->
     <div class="card doc-block" data-sec="sublabels">
-      <div class="sec-title">۳-۱-۱ شکل برچسب‌های خطر بر اساس کلاس‌های خطر (دقیقاً مطابق صفحات ۶ و ۷ جزوه)</div>
+      <div class="sec-title">۳-۱-۱ شکل برچسب‌های خطر بر اساس کلاس‌های خطر (بازطراحی پرجزئیات مطابق صفحات ۶ و ۷ جزوه)</div>
 
       <div class="pdf-rows-box">
         <svg width="0" height="0" style="position:absolute;">
@@ -570,79 +590,95 @@
             <clipPath id="diaClip100">
               <polygon points="50,4 96,50 50,96 4,50"/>
             </clipPath>
-            <!-- خطوط عمودی قرمز و سفید کلاس 4.1 -->
             <pattern id="patVert41" width="12" height="100" patternUnits="userSpaceOnUse">
               <rect x="0" y="0" width="6" height="100" fill="#ffffff"/>
               <rect x="6" y="0" width="6" height="100" fill="#dc2626"/>
             </pattern>
-            <!-- خطوط عمودی سیاه و سفید نیمه بالای کلاس 9 -->
             <pattern id="patVert9" width="11" height="50" patternUnits="userSpaceOnUse">
               <rect x="0" y="0" width="5.5" height="50" fill="#ffffff"/>
               <rect x="5.5" y="0" width="5.5" height="50" fill="#111827"/>
             </pattern>
+            <!-- نماد شعله استاندارد مشترک -->
+            <g id="defFlame">
+              <path d="M50 13 C46 21 41 25 42 32 C43 36 46 38 50 38 C54 38 57 36 58 32 C59 25 54 21 50 13 Z" fill="#111827"/>
+              <path d="M43 22 C38 27 38 34 45 38 C42 33 43 28 43 22 Z" fill="#111827"/>
+              <path d="M57 22 C62 27 62 34 55 38 C58 33 57 28 57 22 Z" fill="#111827"/>
+              <line x1="40" y1="39" x2="60" y2="39" stroke="#111827" stroke-width="1.5"/>
+            </g>
+            <!-- نماد پرتوزایی استاندارد مشترک -->
+            <g id="defRad">
+              <circle cx="50" cy="27" r="2.7" fill="#111827"/>
+              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
+              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
+              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+            </g>
           </defs>
         </svg>
 
-        <!-- ردیف ۱: کلاس 1 (4 برچسب نارنجی از چپ به راست) -->
+        <!-- ردیف ۱: کلاس 1 (4 برچسب نارنجی در یک خط) -->
         <div class="pdf-row">
-          <div class="pdf-diamonds">
-            <!-- 1. EXPLOSIVE 1 -->
+          <div class="pdf-diamonds four-up">
+            <!-- EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <!-- گرافیک انفجار -->
-              <circle cx="50" cy="31" r="4.5" fill="#111827"/>
-              <path d="M50 31 L36 22 M50 31 L64 22 M50 31 L32 33 M50 31 L68 33 M50 31 L42 16 M50 31 L58 16 M43 26 L38 28 M57 26 L62 28" stroke="#111827" stroke-width="1.7"/>
-              <text x="50" y="55" font-size="8.2" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
-              <text x="44" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
-              <text x="56" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <!-- انفجار شعاعی پرجزئیات -->
+              <circle cx="50" cy="30" r="4" fill="#111827"/>
+              <path d="M50 30 L35 20 M50 30 L65 20 M50 30 L31 32 M50 30 L69 32 M50 30 L42 15 M50 30 L58 15 M45 24 L39 18 M55 24 L61 18" stroke="#111827" stroke-width="1.6"/>
+              <polygon points="34,25 38,23 37,27" fill="#111827"/>
+              <polygon points="66,25 62,23 63,27" fill="#111827"/>
+              <polygon points="50,13 48,17 52,17" fill="#111827"/>
+              <circle cx="40" cy="35" r="1.2" fill="#111827"/>
+              <circle cx="60" cy="35" r="1.2" fill="#111827"/>
+              <text x="50" y="54" font-size="8.2" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
+              <text x="44" y="66" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="56" y="66" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
 
-            <!-- 2. 1.4 EXPLOSIVE 1 -->
+            <!-- 1.4 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
               <text x="50" y="44" font-size="19" font-weight="bold" fill="#111827" text-anchor="middle">1.4</text>
               <text x="50" y="56" font-size="7.6" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
-              <text x="50" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="50" y="67" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
 
-            <!-- 3. 1.5 EXPLOSIVE 1 -->
+            <!-- 1.5 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
               <text x="50" y="44" font-size="19" font-weight="bold" fill="#111827" text-anchor="middle">1.5</text>
               <text x="50" y="56" font-size="7.6" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
-              <text x="50" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+              <text x="50" y="67" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
 
-            <!-- 4. 1.6 EXPLOSIVE 1 -->
+            <!-- 1.6 EXPLOSIVE 1 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#f59e0b" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
               <text x="50" y="44" font-size="19" font-weight="bold" fill="#111827" text-anchor="middle">1.6</text>
               <text x="50" y="56" font-size="7.6" font-weight="bold" fill="#111827" text-anchor="middle">EXPLOSIVE</text>
-              <text x="50" y="67" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">N</text>
+              <text x="50" y="67" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">N</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
             </svg>
           </div>
           <div class="pdf-row-label">کلاس ۱</div>
         </div>
 
-        <!-- ردیف ۲: کلاس 2 (قرمز، سبز، سفید) -->
+        <!-- ردیف ۲: کلاس 2 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
             <!-- FLAMMABLE GAS 2 -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
-              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
-              <text x="50" y="50" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
-              <text x="50" y="59" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
+              <use href="#defFlame"/>
+              <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
+              <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
             </svg>
 
@@ -650,10 +686,10 @@
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#16a34a" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <!-- کپسول گاز مورب -->
               <g transform="translate(50,27) rotate(-25)">
-                <rect x="-13" y="-3.5" width="22" height="7" rx="3.5" fill="#111827"/>
-                <rect x="9" y="-1.5" width="4" height="3" fill="#111827"/>
+                <rect x="-14" y="-3.5" width="23" height="7" rx="3.5" fill="#111827"/>
+                <rect x="9" y="-2" width="3" height="4" fill="#111827"/>
+                <rect x="12" y="-1" width="2.5" height="2" fill="#111827"/>
               </g>
               <text x="50" y="48" font-size="6.1" font-weight="bold" fill="#111827" text-anchor="middle">NON-FLAMMABLE</text>
               <text x="50" y="56" font-size="6.1" font-weight="bold" fill="#111827" text-anchor="middle">NON-TOXIC</text>
@@ -665,10 +701,16 @@
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="25" r="5.5" fill="none" stroke="#111827" stroke-width="1.5"/>
-              <circle cx="48" cy="24" r="1" fill="#111827"/><circle cx="52" cy="24" r="1" fill="#111827"/>
-              <line x1="41" y1="36" x2="59" y2="32" stroke="#111827" stroke-width="1.6"/>
-              <line x1="41" y1="32" x2="59" y2="36" stroke="#111827" stroke-width="1.6"/>
+              <!-- جمجمه و استخوان‌های متقاطع -->
+              <path d="M44.5 23 C44.5 18.5 55.5 18.5 55.5 23 C55.5 26 54 27.5 53 28.5 L53 30.5 L47 30.5 L47 28.5 C46 27.5 44.5 26 44.5 23 Z" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+              <circle cx="48" cy="23.5" r="1.2" fill="#111827"/>
+              <circle cx="52" cy="23.5" r="1.2" fill="#111827"/>
+              <path d="M50 25.5 L49 27 L51 27 Z" fill="#111827"/>
+              <line x1="48.5" y1="28.5" x2="48.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
+              <line x1="50" y1="28.5" x2="50" y2="30.5" stroke="#111827" stroke-width="0.9"/>
+              <line x1="51.5" y1="28.5" x2="51.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
+              <line x1="39" y1="37" x2="61" y2="32" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="39" y1="32" x2="61" y2="37" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
               <text x="50" y="51" font-size="8" font-weight="bold" fill="#111827" text-anchor="middle">TOXIC</text>
               <text x="50" y="60" font-size="8" font-weight="bold" fill="#111827" text-anchor="middle">GAS</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
@@ -677,14 +719,13 @@
           <div class="pdf-row-label">کلاس ۲</div>
         </div>
 
-        <!-- ردیف ۳: کلاس 3 (FLAMMABLE LIQUID 3) -->
+        <!-- ردیف ۳: کلاس 3 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
-              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <use href="#defFlame"/>
               <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
               <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">LIQUID</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">3</text>
@@ -693,21 +734,20 @@
           <div class="pdf-row-label">کلاس ۳</div>
         </div>
 
-        <!-- ردیف ۴: کلاس 4 (نوار عمودی قرمزوسفید / نیمه بالا سفید و پایین قرمز / آبی) -->
+        <!-- ردیف ۴: کلاس 4 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
-            <!-- 4.1 FLAMMABLE SOLID (نوارهای عمودی قرمز و سفید، متن مستقیم بدون باکس سفید) -->
+            <!-- 4.1 FLAMMABLE SOLID -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="url(#patVert41)" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
-              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <use href="#defFlame"/>
               <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">FLAMMABLE</text>
               <text x="50" y="60" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">SOLID</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
             </svg>
 
-            <!-- 4.2 SPONTANEOUSLY COMBUSTIBLE (تقسیم افقی: بالا سفید / پایین قرمز) -->
+            <!-- 4.2 SPONTANEOUSLY COMBUSTIBLE -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="#ffffff"/>
@@ -715,8 +755,7 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
-              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <use href="#defFlame"/>
               <text x="50" y="58" font-size="5.5" font-weight="bold" fill="#111827" text-anchor="middle">SPONTANEOUSLY</text>
               <text x="50" y="65" font-size="5.8" font-weight="bold" fill="#111827" text-anchor="middle">COMBUSTIBLE</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
@@ -726,8 +765,7 @@
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#2563eb" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
-              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <use href="#defFlame"/>
               <text x="50" y="51" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">DANGEROUS</text>
               <text x="50" y="60" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">WHEN WET</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
@@ -736,22 +774,23 @@
           <div class="pdf-row-label">کلاس ۴</div>
         </div>
 
-        <!-- ردیف ۵: کلاس 5 (5.1 تمام زرد / 5.2 تقسیم افقی: بالا قرمز و پایین زرد) -->
+        <!-- ردیف ۵: کلاس 5 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
             <!-- 5.1 OXIDIZING AGENT -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#facc15" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="32" r="6" fill="none" stroke="#111827" stroke-width="2"/>
-              <path d="M50 16 C46 22 46 26 50 26 C54 26 54 22 50 16 Z" fill="#111827"/>
-              <path d="M44 20 C41 25 42 27 45 27 M56 20 C59 25 58 27 55 27" stroke="#111827" stroke-width="1.5" fill="none"/>
+              <circle cx="50" cy="31" r="6" fill="none" stroke="#111827" stroke-width="2"/>
+              <path d="M50 14 C47 19 45 22 47 25 C49 26 51 26 53 25 C55 22 53 19 50 14 Z" fill="#111827"/>
+              <path d="M44 19 C40 23 41 26 45 27 M56 19 C60 23 59 26 55 27" stroke="#111827" stroke-width="1.5" fill="none"/>
+              <line x1="41" y1="39" x2="59" y2="39" stroke="#111827" stroke-width="1.4"/>
               <text x="50" y="51" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">OXIDIZING</text>
               <text x="50" y="59" font-size="7" font-weight="bold" fill="#111827" text-anchor="middle">AGENT</text>
               <text x="50" y="82" font-size="11.5" font-weight="bold" fill="#111827" text-anchor="middle">5.1</text>
             </svg>
 
-            <!-- 5.2 ORGANIC PEROXIDE (تقسیم افقی: بالا قرمز / پایین زرد) -->
+            <!-- 5.2 ORGANIC PEROXIDE -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="#dc2626"/>
@@ -759,8 +798,7 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <path d="M50 15 C43 24 42 31 50 37 C58 31 57 24 50 15 Z" fill="#111827"/>
-              <path d="M44 23 C40 29 41 34 47 37 M56 23 C60 29 59 34 53 37" stroke="#111827" stroke-width="1.6" fill="none"/>
+              <use href="#defFlame"/>
               <text x="50" y="58" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">ORGANIC</text>
               <text x="50" y="66" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">PEROXIDE</text>
               <text x="50" y="82" font-size="11.5" font-weight="bold" fill="#111827" text-anchor="middle">5.2</text>
@@ -769,29 +807,35 @@
           <div class="pdf-row-label">کلاس ۵</div>
         </div>
 
-        <!-- ردیف ۶: کلاس 6 (TOXIC 6 / INFECTIOUS SUBSTANCE 6) -->
+        <!-- ردیف ۶: کلاس 6 -->
         <div class="pdf-row">
           <div class="pdf-diamonds">
             <!-- 6.1 TOXIC -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="25" r="5.5" fill="none" stroke="#111827" stroke-width="1.5"/>
-              <circle cx="48" cy="24" r="1" fill="#111827"/><circle cx="52" cy="24" r="1" fill="#111827"/>
-              <line x1="41" y1="36" x2="59" y2="32" stroke="#111827" stroke-width="1.6"/>
-              <line x1="41" y1="32" x2="59" y2="36" stroke="#111827" stroke-width="1.6"/>
+              <path d="M44.5 23 C44.5 18.5 55.5 18.5 55.5 23 C55.5 26 54 27.5 53 28.5 L53 30.5 L47 30.5 L47 28.5 C46 27.5 44.5 26 44.5 23 Z" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+              <circle cx="48" cy="23.5" r="1.2" fill="#111827"/>
+              <circle cx="52" cy="23.5" r="1.2" fill="#111827"/>
+              <path d="M50 25.5 L49 27 L51 27 Z" fill="#111827"/>
+              <line x1="48.5" y1="28.5" x2="48.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
+              <line x1="50" y1="28.5" x2="50" y2="30.5" stroke="#111827" stroke-width="0.9"/>
+              <line x1="51.5" y1="28.5" x2="51.5" y2="30.5" stroke="#111827" stroke-width="0.9"/>
+              <line x1="39" y1="37" x2="61" y2="32" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="39" y1="32" x2="61" y2="37" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
               <text x="50" y="55" font-size="8.5" font-weight="bold" fill="#111827" text-anchor="middle">TOXIC</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">6</text>
             </svg>
 
-            <!-- 6.2 INFECTIOUS SUBSTANCE -->
+            <!-- 6.2 INFECTIOUS SUBSTANCE (نماد دقیق زیست‌خطر Biohazard) -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="23" r="4.5" fill="none" stroke="#111827" stroke-width="1.6"/>
-              <circle cx="45" cy="31" r="4.5" fill="none" stroke="#111827" stroke-width="1.6"/>
-              <circle cx="55" cy="31" r="4.5" fill="none" stroke="#111827" stroke-width="1.6"/>
-              <circle cx="50" cy="28" r="2.2" fill="none" stroke="#111827" stroke-width="1.2"/>
+              <circle cx="50" cy="22" r="5" fill="none" stroke="#111827" stroke-width="1.8"/>
+              <circle cx="44.5" cy="31.5" r="5" fill="none" stroke="#111827" stroke-width="1.8"/>
+              <circle cx="55.5" cy="31.5" r="5" fill="none" stroke="#111827" stroke-width="1.8"/>
+              <circle cx="50" cy="28.5" r="3" fill="none" stroke="#111827" stroke-width="1.3"/>
+              <circle cx="50" cy="28.5" r="1.1" fill="#ffffff"/>
               <text x="50" y="51" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">INFECTIOUS</text>
               <text x="50" y="59" font-size="6.8" font-weight="bold" fill="#111827" text-anchor="middle">SUBSTANCE</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">6</text>
@@ -800,20 +844,16 @@
           <div class="pdf-row-label">کلاس ۶</div>
         </div>
 
-        <!-- ردیف ۷: کلاس 7 (4 برچسب دقیق RADIOACTIVE I / II / III / RADIOACTIVE با تقسیم افقی) -->
+        <!-- ردیف ۷: کلاس 7 (هر ۴ برچسب در یک خط افقی) -->
         <div class="pdf-row">
-          <div class="pdf-diamonds">
-            <!-- RADIOACTIVE I (تمام سفید با 1 خط قرمز و جدول CONTENTS/ACTIVITY) -->
+          <div class="pdf-diamonds four-up">
+            <!-- RADIOACTIVE I -->
             <svg viewBox="0 0 100 100">
               <polygon points="50,4 96,50 50,96 4,50" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="27" r="2.8" fill="#111827"/>
-              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
-              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
-              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+              <use href="#defRad"/>
               <text x="47" y="50" font-size="6.5" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
               <rect x="74" y="43" width="2.6" height="8" fill="#dc2626"/>
-              <!-- خطوط ریز CONTENTS / ACTIVITY -->
               <line x1="25" y1="54" x2="75" y2="54" stroke="#111827" stroke-width="0.7"/>
               <text x="27" y="58" font-size="3.6" fill="#111827">CONTENTS</text>
               <line x1="29" y1="60" x2="71" y2="60" stroke="#111827" stroke-width="0.7"/>
@@ -822,7 +862,7 @@
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
 
-            <!-- RADIOACTIVE II (تقسیم افقی: بالا زرد / پایین سفید با 2 خط قرمز و کادر TRANSPORT INDEX) -->
+            <!-- RADIOACTIVE II -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="44" fill="#facc15"/>
@@ -830,10 +870,7 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="27" r="2.8" fill="#111827"/>
-              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
-              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
-              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+              <use href="#defRad"/>
               <text x="46" y="51" font-size="6.3" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
               <rect x="72" y="44" width="2.2" height="8" fill="#dc2626"/>
               <rect x="76" y="44" width="2.2" height="8" fill="#dc2626"/>
@@ -844,7 +881,7 @@
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
 
-            <!-- RADIOACTIVE III (تقسیم افقی: بالا زرد / پایین سفید با 3 خط قرمز) -->
+            <!-- RADIOACTIVE III -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="44" fill="#facc15"/>
@@ -852,10 +889,7 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="27" r="2.8" fill="#111827"/>
-              <path d="M50 27 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
-              <path d="M50 27 L39 32 A11 11 0 0 0 46 38 Z" fill="#111827"/>
-              <path d="M50 27 L61 32 A11 11 0 0 1 54 38 Z" fill="#111827"/>
+              <use href="#defRad"/>
               <text x="45" y="51" font-size="6.1" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
               <rect x="70.5" y="44" width="2" height="8" fill="#dc2626"/>
               <rect x="74" y="44" width="2" height="8" fill="#dc2626"/>
@@ -867,7 +901,7 @@
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
 
-            <!-- RADIOACTIVE 7 (پلاک بزرگ واگن بدون خطوط ریز) -->
+            <!-- RADIOACTIVE 7 -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="48" fill="#facc15"/>
@@ -875,10 +909,7 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <circle cx="50" cy="28" r="3" fill="#111827"/>
-              <path d="M50 28 L43 18 A11 11 0 0 1 57 18 Z" fill="#111827"/>
-              <path d="M50 28 L39 33 A11 11 0 0 0 46 39 Z" fill="#111827"/>
-              <path d="M50 28 L61 33 A11 11 0 0 1 54 39 Z" fill="#111827"/>
+              <use href="#defRad"/>
               <text x="50" y="57" font-size="7.2" font-weight="bold" fill="#111827" text-anchor="middle">RADIOACTIVE</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
             </svg>
@@ -886,10 +917,10 @@
           <div class="pdf-row-label">کلاس ۷</div>
         </div>
 
-        <!-- ردیف ۸: کلاس 8 (CORROSIVE 8) و کلاس 9 (MISCELLANEOUS DANGEROUS GOODS 9) -->
+        <!-- ردیف ۸: کلاس 8 در چپ و کلاس 9 در راست -->
         <div class="pdf-row">
           <div class="pdf-diamonds" style="gap: 18px;">
-            <!-- CORROSIVE 8 (تقسیم افقی دقیق: بالا سفید با 2 لوله آزمایش، نوار سفید باریک روی مثلث مشکی با متن CORROSIVE) -->
+            <!-- کلاس 8 (چپ) با دو لوله آزمایش، پاشش قطرات اسید، قطعه فلز و دست با انگشتان مجزا -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="#ffffff"/>
@@ -897,21 +928,21 @@
               </g>
               <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#111827" stroke-width="1.5"/>
               <polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#111827" stroke-width="1.1"/>
-              <!-- لوله آزمایش چپ و قطره اسید روی فلز -->
-              <rect x="33" y="21" width="13" height="4.5" rx="2" transform="rotate(-30 39 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
-              <path d="M32 30 L31 33 L33 33 Z" fill="#111827"/>
-              <rect x="25" y="37" width="16" height="4" fill="#111827"/>
-              <!-- لوله آزمایش راست و قطره اسید روی دست -->
-              <rect x="54" y="21" width="13" height="4.5" rx="2" transform="rotate(30 61 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
-              <path d="M68 30 L67 33 L69 33 Z" fill="#111827"/>
-              <path d="M56 38 L70 38 L73 41 L56 41 Z" fill="none" stroke="#111827" stroke-width="1.3"/>
-              <!-- نوار سفید افقی نوشته CORROSIVE مطابق صفحه 7 PDF -->
-              <rect x="16" y="48" width="68" height="10" fill="#ffffff"/>
-              <text x="50" y="55.5" font-size="7.5" font-weight="bold" fill="#111827" text-anchor="middle">CORROSIVE</text>
+              <!-- لوله آزمایش چپ + پاشش قطرات + قطعه فلز -->
+              <rect x="33" y="21" width="14" height="4.5" rx="2.2" transform="rotate(-28 40 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
+              <path d="M32 29 L31 32 L33 32 Z" fill="#111827"/>
+              <path d="M27 35 L30 32 M37 35 L34 32 M32 35 L32 33" stroke="#111827" stroke-width="1"/>
+              <rect x="23" y="38" width="18" height="4.2" fill="#111827"/>
+              <!-- لوله آزمایش راست + پاشش قطرات + دست کامل -->
+              <rect x="53" y="21" width="14" height="4.5" rx="2.2" transform="rotate(28 60 23)" fill="none" stroke="#111827" stroke-width="1.3"/>
+              <path d="M68 29 L67 32 L69 32 Z" fill="#111827"/>
+              <path d="M64 34 L66 32 M72 34 L70 32" stroke="#111827" stroke-width="1"/>
+              <path d="M53 37 L69 37 C72 37 74 38 74 39 L65 39 L74 39 C75.5 39 75.5 40.5 74 40.5 L65 40.5 L73 40.5 C74.5 40.5 74.5 42 73 42 L65 42 L70 42 C71.5 42 71.5 43.5 70 43.5 L56 43.5 C53 43.5 52 41 53 37 Z" fill="none" stroke="#111827" stroke-width="1.2"/>
+              <text x="50" y="60" font-size="7.8" font-weight="bold" fill="#ffffff" text-anchor="middle">CORROSIVE</text>
               <text x="50" y="84" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
             </svg>
 
-            <!-- MISCELLANEOUS DANGEROUS GOODS 9 (تقسیم افقی دقیق: بالا نوار عمودی سیاه و سفید / پایین سفید) -->
+            <!-- کلاس 9 (راست) -->
             <svg viewBox="0 0 100 100">
               <g clip-path="url(#diaClip100)">
                 <rect x="0" y="0" width="100" height="50" fill="url(#patVert9)"/>
@@ -928,8 +959,8 @@
             </svg>
           </div>
           <div class="pdf-dual-labels">
-            <span>کلاس ۹</span>
             <span>کلاس ۸</span>
+            <span>کلاس ۹</span>
           </div>
         </div>
 
@@ -939,31 +970,31 @@
     <!-- بخش ۳: طبقه‌بندی ۹ گانه و تعاریف -->
     <div class="card doc-block" data-sec="classes">
       <div class="sec-title">طبقه‌بندی ۹ گانه کالای خطرناک و سازمان‌های بین‌المللی</div>
-      <p>راه‌آهن ج.ا.ا به طور همزمان در دو سازمان بین‌المللی عضویت دارد: <b>۱- سازمان همکاری راه‌آهن‌های OSJD</b> (کشورهای CIS، آسیای میانه، روسیه، چین، کره، ویتنام و اروپای شرقی — مقررات <b>ضمیمه ۲ SMGS</b>) و <b>۲- سازمان UIC</b> (اتحادیه بین‌المللی راه‌آهن‌ها، همسایگان غربی و کشورهای اروپایی — مقررات <b>RID</b>).</p>
+      <p>راه‌آهن ج.ا.ا به طور همزمان در دو سازمان بین‌المللی عضویت دارد: <b>۱- سازمان همکاری راه‌آهن‌های OSJD</b> (کشورهای CIS، آسیای میانه، روسیه، چین، کره، ویتنام و اروپای شرقی — مقررات <b>ضمیمه ۲ SMGS</b>) و <b>۲- سازمان UIC</b> (اتحادیه بین‌المللی راه‌آهن‌ها، همسایگان غربی و کشورهای اروپایی — مقررات <b>RID</b>)[span_9](start_span)[span_9](end_span).</p>
       <ul>
-        <li><b>کلاس ۱ (مواد منفجره):</b> ۱-۱ انفجار توده‌ای | ۱-۲ انفجار پرتابی | ۱-۳ آتش‌زا با انفجار و پرتاب کم | ۱-۴ آثار انفجاری کم | ۱-۵ آثار انفجاری بسیار کم با سروصدای زیاد | ۱-۶ قابلیت انفجاری بی‌نهایت کم با سروصدای کم. (کد خطر ترکیبی از زیرکلاس و گروه تطبیقی مثل <code>(1-1)A</code>).</li>
-        <li><b>کلاس ۲ (گازهای تحت فشار):</b> ۲-۱ گازهای قابل اشتعال | ۲-۲ گازهای غیرقابل اشتعال | ۲-۳ گازهای سمی.</li>
-        <li><b>کلاس ۳ (مایعات سریع‌الاشتعال):</b> ۳-۱ مایعات سریع‌الاشتعال | ۳-۲ مایعات قابل اشتعال | ۳-۳ مایعات قابل اشتعال با شدت کمتر.</li>
-        <li><b>کلاس ۴ (جامدات قابل اشتعال):</b> ۴-۱ جامدات سریع‌الاشتعال | ۴-۲ جامدات خوداشتعال | ۴-۳ جامداتی که در تماس با آب گاز قابل اشتعال تولید می‌کنند.</li>
-        <li><b>کلاس ۵ (مواد اکسیدکننده و پراکسیدهای آلی):</b> ۵-۱ مواد اکسیدکننده | ۵-۲ پراکسید آلی.</li>
-        <li><b>کلاس ۶ (مواد سمی و عفونی):</b> ۶-۱ مواد سمی | ۶-۲ مواد متعفن که باعث انتشار بیماری‌های عفونی می‌گردد.</li>
-        <li><b>کلاس ۷ (مواد رادیواکتیو):</b> همراه با کلاس ۱ جزو <b>کالای خطرناک ویژه</b> و کلاس‌های محدود محسوب می‌شوند.</li>
-        <li><b>کلاس ۸ (مواد سوزآور و خورنده):</b> اسیدها و مواد خورنده فلزات و بافت زنده.</li>
-        <li><b>کلاس ۹ (سایر مواد و محصولات خطرناک):</b> سایر مواد و اشیاء خطرناک متفرقه.</li>
+        <li><b>کلاس ۱ (مواد منفجره):</b> ۱-۱ انفجار توده‌ای | ۱-۲ انفجار پرتابی | ۱-۳ آتش‌زا با انفجار و پرتاب کم | ۱-۴ آثار انفجاری کم | ۱-۵ آثار انفجاری بسیار کم با سروصدای زیاد | ۱-۶ قابلیت انفجاری بی‌نهایت کم با سروصدای کم[span_10](start_span)[span_10](end_span). (کد خطر ترکیبی از زیرکلاس و گروه تطبیقی مثل <code>(1-1)A</code>)[span_11](start_span)[span_11](end_span).</li>
+        <li><b>کلاس ۲ (گازهای تحت فشار):</b> ۲-۱ گازهای قابل اشتعال | ۲-۲ گازهای غیرقابل اشتعال | ۲-۳ گازهای سمی[span_12](start_span)[span_12](end_span).</li>
+        <li><b>کلاس ۳ (مایعات سریع‌الاشتعال):</b> ۳-۱ مایعات سریع‌الاشتعال | ۳-۲ مایعات قابل اشتعال | ۳-۳ مایعات قابل اشتعال با شدت کمتر[span_13](start_span)[span_13](end_span).</li>
+        <li><b>کلاس ۴ (جامدات قابل اشتعال):</b> ۴-۱ جامدات سریع‌الاشتعال | ۴-۲ جامدات خوداشتعال | ۴-۳ جامداتی که در تماس با آب گاز قابل اشتعال تولید می‌کنند[span_14](start_span)[span_14](end_span).</li>
+        <li><b>کلاس ۵ (مواد اکسیدکننده و پراکسیدهای آلی):</b> ۵-۱ مواد اکسیدکننده | ۵-۲ پراکسید آلی[span_15](start_span)[span_15](end_span).</li>
+        <li><b>کلاس ۶ (مواد سمی و عفونی):</b> ۶-۱ مواد سمی | ۶-۲ مواد متعفن که باعث انتشار بیماری‌های عفونی می‌گردد[span_16](start_span)[span_16](end_span).</li>
+        <li><b>کلاس ۷ (مواد رادیواکتیو):</b> همراه با کلاس ۱ جزو <b>کالای خطرناک ویژه</b> و کلاس‌های محدود محسوب می‌شوند[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span).</li>
+        <li><b>کلاس ۸ (مواد سوزآور و خورنده):</b> اسیدها و مواد خورنده فلزات و بافت زنده[span_19](start_span)[span_19](end_span).</li>
+        <li><b>کلاس ۹ (سایر مواد و محصولات خطرناک):</b> سایر مواد و اشیاء خطرناک متفرقه[span_20](start_span)[span_20](end_span).</li>
       </ul>
       <div class="info-box">
-        • <b>کلاس‌های محدود:</b> شامل کلاس‌های <b>۱ ، ۲ ، ۶-۲ و ۷</b> بوده و حمل آن‌ها مستلزم دانستن نام دقیق، کد مشخص و کلاس خطر است.<br>
-        • <b>کلاس‌های نامحدود:</b> شامل کلاس‌های <b>۳ ، ۴-۱ ، ۴-۲ ، ۴-۳ ، ۵-۱ ، ۵-۲ ، ۶-۱ ، ۸ و ۹</b> می‌باشد.<br>
-        • <b>محل نصب برچسب روی واگن:</b> به فاصله <b>یک متر از کلگی به سمت داخل</b> و <b>یک متر از شاسی به سمت بالا</b> در دو طرف واگن.<br>
-        • <b>شناسه عددی نارنجی:</b> مستطیل نارنجی مات به ابعاد <b>۴۰ سانتی‌متر طول × ۳۰ سانتی‌متر ارتفاع</b> (قسمت بالا: کد خطر / قسمت پایین: شماره UN).
+        • <b>کلاس‌های محدود:</b> شامل کلاس‌های <b>۱ ، ۲ ، ۶-۲ و ۷</b> بوده و حمل آن‌ها مستلزم دانستن نام دقیق، کد مشخص و کلاس خطر است[span_21](start_span)[span_21](end_span).<br>
+        • <b>کلاس‌های نامحدود:</b> شامل کلاس‌های <b>۳ ، ۴-۱ ، ۴-۲ ، ۴-۳ ، ۵-۱ ، ۵-۲ ، ۶-۱ ، ۸ و ۹</b> می‌باشد[span_22](start_span)[span_22](end_span).<br>
+        • <b>محل نصب برچسب روی واگن:</b> به فاصله <b>یک متر از کلگی به سمت داخل</b> و <b>یک متر از شاسی به سمت بالا</b> در دو طرف واگن[span_23](start_span)[span_23](end_span).<br>
+        • <b>شناسه عددی نارنجی:</b> مستطیل نارنجی مات به ابعاد <b>۴۰ سانتی‌متر طول × ۳۰ سانتی‌متر ارتفاع</b> (قسمت بالا: کد خطر / قسمت پایین: شماره UN)[span_24](start_span)[span_24](end_span).
       </div>
     </div>
 
     <!-- بخش ۴: جدول شناسایی و عملیات صفحه ۱۳ PDF -->
     <div class="card doc-block" data-sec="table13">
       <div class="sec-title">گزیده جدول شناسایی و عملیات (صفحه ۱۳ جزوه — روی هر ردیف بزنید)</div>
-      <p><b>ستون ۱۶ (حائل در تشکیل قطار — فرمت A/B-C-D-E):</b> A (حائل از لکوموتیو بخار سوخت جامد)، B (حائل از لکوموتیو برقی، دیزل الکتریک یا بخار سوخت مایع)، C (حائل از لکوموتیو دالگاژ کننده)، D (حائل با واگن سرنشین‌دار)، E (حائل در مانور).<br>
-      <b>ستون ۱۷ (شرایط مانور در تپه مانوری):</b> A (با احتیاط از تپه رها شود در ظروف شیشه‌ای)، F (با احتیاط از تپه رها شود)، G (در واگن مخزندار از تپه رها نشود)، Z (از تپه رها نشود).</p>
+      <p><b>ستون ۱۶ (حائل در تشکیل قطار — فرمت A/B-C-D-E):</b> A (حائل از لکوموتیو بخار سوخت جامد)، B (حائل از لکوموتیو برقی، دیزل الکتریک یا بخار سوخت مایع)، C (حائل از لکوموتیو دالگاژ کننده)، D (حائل با واگن سرنشین‌دار)، E (حائل در مانور)[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span).<br>
+      <b>ستون ۱۷ (شرایط مانور در تپه مانوری):</b> A (با احتیاط از تپه رها شود در ظروف شیشه‌ای)، F (با احتیاط از تپه رها شود)، G (در واگن مخزندار از تپه رها نشود)، Z (از تپه رها نشود)[span_27](start_span)[span_27](end_span).</p>
 
       <div class="tbl-wrap">
         <table>
@@ -1004,18 +1035,18 @@
       <div class="sec-title">۵- بایدها و نبایدها (الزامات و محدودیت‌ها در مقررات حمل کالای خطرناک)</div>
       <div class="warn-box">
         <ul>
-          <li>دپوی کالای خطرناک ویژه در ایستگاه‌های راه‌آهن به غیر از محل‌های اختصاصی تعیین‌شده ممنوع است.</li>
-          <li>تخلیه و بارگیری باید در خطوط تعیین‌شده انجام، واگن‌ها دگار و به یکدیگر متصل، ترمز دستی بسته، با کفش خط مهار و با تابلوی ایست مسدود گردد.</li>
-          <li>هنگام بارگیری، تخلیه یا مانور، استعمال دخانیات و افروختن چراغ یا آتش اکیداً ممنوع است.</li>
-          <li>مانور واگن‌های حامل کالای خطرناک ویژه با دست اکیداً ممنوع است و زنجیر قلاب باید طوری بسته شود که تامپون‌ها کاملاً تماس داشته باشند.</li>
-          <li>حرکت دادن واگن‌های حامل کالای خطرناک ویژه با سایر واگن‌ها و همچنین <b>مانور گسیخته</b> اکیداً ممنوع است.</li>
-          <li>حداکثر سرعت مانور واگن‌های حامل کالای خطرناک <b>۱۵ کیلومتر در ساعت</b> می‌باشد.</li>
-          <li>توقف واگن‌های حامل کالای خطرناک ویژه روی گودال‌های تعمیرات و سرویس یا مجاورت خطوط کارخانجات ممنوع است.</li>
-          <li>اعزام واگن‌های حامل کالای خطرناک ویژه با قطارهای متراژی، واگن‌های خارج از گاباری، قطارهای حامل سایر کالاهای خطرناک، قطارهای باری غیرمستقیم و قطارهای مسافری و مختلط ممنوع است.</li>
-          <li>واگن‌های حامل کالای خطرناک ویژه باید حداقل <b>۸ محور</b> از لکوموتیو فاصله داشته باشند و حداقل یک واگن باردار مسقف یا لبه بلند (یا دو واگن خالی) از واگن‌های حامل ریل، تیرآهن و لوله فاصله داشته باشند.</li>
-          <li>میزان ترمز دستی کافی برای توقف کالاهای خطرناک ویژه <b>دو برابر</b> شرایط معمول می‌باشد.</li>
-          <li>حمل واگن‌های حامل مایعات سریع‌الاشتعال (کلاس ۳) با واگن حامل پنبه در یک قطار ممنوع است.</li>
-          <li>در واگن‌های کف چوبی باید از کفش ترمز کامپوزیت استفاده گردد؛ در غیر این صورت استفاده از ترمز هوا ممنوع بوده و بیش از <b>۱۲ محور متوالی</b> بدون ترمز نباید در یک قسمت قرار گیرد (و در کالای خطرناک ویژه حداکثر ۳ نقطه ۱۲ محور یعنی ۳۶ محور).</li>
+          <li>دپوی کالای خطرناک ویژه در ایستگاه‌های راه‌آهن به غیر از محل‌های اختصاصی تعیین‌شده ممنوع است[span_28](start_span)[span_28](end_span).</li>
+          <li>تخلیه و بارگیری باید در خطوط تعیین‌شده انجام، واگن‌ها دگار و به یکدیگر متصل، ترمز دستی بسته، با کفش خط مهار و با تابلوی ایست مسدود گردد[span_29](start_span)[span_29](end_span).</li>
+          <li>هنگام بارگیری، تخلیه یا مانور، استعمال دخانیات و افروختن چراغ یا آتش اکیداً ممنوع است[span_30](start_span)[span_30](end_span).</li>
+          <li>مانور واگن‌های حامل کالای خطرناک ویژه با دست اکیداً ممنوع است و زنجیر قلاب باید طوری بسته شود که تامپون‌ها کاملاً تماس داشته باشند[span_31](start_span)[span_31](end_span).</li>
+          <li>حرکت دادن واگن‌های حامل کالای خطرناک ویژه با سایر واگن‌ها و همچنین <b>مانور گسیخته</b> اکیداً ممنوع است[span_32](start_span)[span_32](end_span).</li>
+          <li>حداکثر سرعت مانور واگن‌های حامل کالای خطرناک <b>۱۵ کیلومتر در ساعت</b> می‌باشد[span_33](start_span)[span_33](end_span).</li>
+          <li>توقف واگن‌های حامل کالای خطرناک ویژه روی گودال‌های تعمیرات و سرویس یا مجاورت خطوط کارخانجات ممنوع است[span_34](start_span)[span_34](end_span).</li>
+          <li>اعزام واگن‌های حامل کالای خطرناک ویژه با قطارهای متراژی، واگن‌های خارج از گاباری، قطارهای حامل سایر کالاهای خطرناک، قطارهای باری غیرمستقیم و قطارهای مسافری و مختلط ممنوع است[span_35](start_span)[span_35](end_span)[span_36](start_span)[span_36](end_span).</li>
+          <li>واگن‌های حامل کالای خطرناک ویژه باید حداقل <b>۸ محور</b> از لکوموتیو فاصله داشته باشند و حداقل یک واگن باردار مسقف یا لبه بلند (یا دو واگن خالی) از واگن‌های حامل ریل، تیرآهن و لوله فاصله داشته باشند[span_37](start_span)[span_37](end_span).</li>
+          <li>میزان ترمز دستی کافی برای توقف کالاهای خطرناک ویژه <b>دو برابر</b> شرایط معمول می‌باشد[span_38](start_span)[span_38](end_span).</li>
+          <li>حمل واگن‌های حامل مایعات سریع‌الاشتعال (کلاس ۳) با واگن حامل پنبه در یک قطار ممنوع است[span_39](start_span)[span_39](end_span).</li>
+          <li>در واگن‌های کف چوبی باید از کفش ترمز کامپوزیت استفاده گردد؛ در غیر این صورت استفاده از ترمز هوا ممنوع بوده و بیش از <b>۱۲ محور متوالی</b> بدون ترمز نباید در یک قسمت قرار گیرد (و در کالای خطرناک ویژه حداکثر ۳ نقطه ۱۲ محور یعنی ۳۶ محور)[span_40](start_span)[span_40](end_span).</li>
         </ul>
       </div>
     </div>
@@ -1023,7 +1054,7 @@
     <!-- بخش ۶: لوزی خطر NFPA -->
     <div class="card doc-block" data-sec="nfpa">
       <div class="sec-title">۶- لوزی خطر شیمیایی (صفحات ۱۹ و ۲۰ جزوه)</div>
-      <p>هر قسمت با یک رنگ خاص که مشخص‌کننده نوع خطر و یک عدد از <b>۰ تا ۴</b> که نشان‌دهنده شدت خطر است مشخص می‌گردد (هرچه عدد بزرگ‌تر باشد خطر بیشتر است).</p>
+      <p>هر قسمت با یک رنگ خاص که مشخص‌کننده نوع خطر و یک عدد از <b>۰ تا ۴</b> که نشان‌دهنده شدت خطر است مشخص می‌گردد (هرچه عدد بزرگ‌تر باشد خطر بیشتر است)[span_41](start_span)[span_41](end_span).</p>
 
       <div class="svg-wrap">
         <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
@@ -1263,7 +1294,7 @@
         botFill: '#111827',
         stripe: '#9ca3af',
         sym: 'symCorr',
-        whiteBand: true,
+        whiteBand: false,
         t1: '',
         t1Size: '7',
         t2: 'CORROSIVE',
@@ -1315,7 +1346,8 @@
 
       const t2El = document.getElementById('wDiaText2');
       t2El.textContent = d.t2;
-      t2El.setAttribute('font-size', cls === 9 ? '5.4' : '6.8');
+      t2El.setAttribute('font-size', cls === 9 ? '5.4' : '7');
+      t2El.setAttribute('fill', cls === 8 ? '#ffffff' : '#111827');
 
       const numEl = document.getElementById('wDiaNum');
       numEl.textContent = d.num;
